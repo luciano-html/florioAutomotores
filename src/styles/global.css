@@ -2273,6 +2273,8 @@ dialog.lightbox-dialog[open] {
 .btn-primary.btn-wa {
   background-color: var(--color-wa);
   color: #ffffff;
+  white-space: nowrap;
+  text-transform: none;
 }
 .btn-primary.btn-wa:hover {
   background-color: var(--color-wa-hover);

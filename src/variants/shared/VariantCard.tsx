@@ -13,7 +13,7 @@ export function VariantCard({ vehicle, config, index, onSelect }: Props) {
   const isSold = vehicle.status === 'vendido';
   const zeroKm = isZeroKm(vehicle);
   const cover = vehicle.images[0] || '';
-  const km = zeroKm ? '0 KM' : vehicle.km.toLocaleString('es-AR');
+  const km = zeroKm ? '0' : vehicle.km.toLocaleString('es-AR');
   // Miniatura de 540 px de la misma foto (scripts/miniaturas-tarjetas.js); si no existe, se usa la original.
   const thumb = /^\.\/vehicles\/[^/]+-1\.jpg$/.test(cover) ? cover.replace('./vehicles/', './vehicles/thumbs/') : null;
 

@@ -482,15 +482,17 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                       </div>
 
                       <div className="vx-filter-foot">
-                        <label className="vx-check" htmlFor="filter-hide-sold">
-                          <input
-                            id="filter-hide-sold"
-                            type="checkbox"
-                            checked={app.filters.hideSold}
-                            onChange={(e) => app.setFilters((p) => ({ ...p, hideSold: e.target.checked }))}
-                          />
-                          <span>Ocultar vendidos</span>
-                        </label>
+                        {vehicles.some((v) => v.status === 'vendido') && (
+                          <label className="vx-check" htmlFor="filter-hide-sold">
+                            <input
+                              id="filter-hide-sold"
+                              type="checkbox"
+                              checked={app.filters.hideSold}
+                              onChange={(e) => app.setFilters((p) => ({ ...p, hideSold: e.target.checked }))}
+                            />
+                            <span>Ocultar vendidos</span>
+                          </label>
+                        )}
                         {app.onlySold && <span className="vx-tag">Solo vendidos</span>}
                         {app.hasActiveFilters && (
                           <button type="button" className="vx-link-btn" onClick={app.resetFilters}>

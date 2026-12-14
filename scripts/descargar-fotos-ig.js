@@ -1,36 +1,45 @@
 /*
- * Descarga las fotos limpias de los posts de @automotores.pablopalazzo
- * que usa el catálogo (src/data/initialVehicles.ts).
+ * Descarga las fotos de los posts de @florioautomotores que usa el catálogo.
+ * Plan B manual: el agente las baja solo con Claude in Chrome + docs-clonado/receptor-fotos.py
+ * (ver docs-clonado/LECCIONES-palazzo.md, lección 1). En Florio la slide 1 ya es foto limpia.
+ * MANIFEST: los 8 disponibles de docs-clonado/CATALOGO-florio.md.
  *
  * Cómo usarlo:
- *   1. Abrí https://www.instagram.com/automotores.pablopalazzo/ en Chrome con tu sesión.
- *   2. F12 → Console → pegá TODO este archivo y Enter.
- *   3. Chrome va a pedir "Permitir descargas múltiples" → Permitir.
- *   4. Los JPG caen en Descargas con el nombre final (ej. vw-amarok-comfortline-2022-1.jpg).
- *      Movelos a public/vehicles/ y listo.
+ *   1. Abrí https://www.instagram.com/florioautomotores/ en Chrome con tu sesión (la grilla, no un post).
+ *   2. F12 → Console. Si es la primera vez, escribí A MANO `allow pasting` y Enter.
+ *   3. Copiá TODO este archivo (abrilo en VS Code → Ctrl+A → Ctrl+C), pegalo en la consola y dale Enter.
+ *      Ojo: se pega el CONTENIDO del archivo, no la ruta.
+ *   4. Chrome pide "Permitir descargas múltiples" → Permitir.
+ *   5. Al final aparece una tabla con cuántas fotos bajó de cada unidad.
+ *   6. Mové los .jpg de Descargas a public/vehicles/ del proyecto.
+ *      Si ya había archivos con el mismo nombre en Descargas, Chrome agrega " (1)": borrá los viejos antes.
  *
- * Qué hace: abre cada post desde la grilla (sin recargar), recorre el carrusel,
- * saltea la slide 1 (flyer con texto), toma hasta 6 fotos limpias, las achica a
- * 1600 px del lado mayor (JPEG 84%) y las descarga con el nombre que espera el código.
- * No genera ni edita imágenes: son las fotos originales, solo redimensionadas.
+ * Qué hace: abre cada post desde la grilla sin recargar la página, recorre el carrusel, toma de cada
+ * imagen la versión MÁS GRANDE de su srcset (1080 px; el modal muestra 320–480 px), la reduce a 1600 px
+ * como máximo (JPEG 86%) y la descarga con el nombre que espera el código.
+ * No genera ni edita imágenes: son las fotos originales, como mucho más chicas.
  */
 (async () => {
-  const DRY_RUN = window.__PP_DRY_RUN === true; // true = solo cuenta, no descarga
+  const PERFIL = 'florioautomotores';
+  const SALTEAR_PRIMERA = false; // en Florio la slide 1 ya es foto limpia
   const MAX_FOTOS = 6;
   const MANIFEST = [
-    ['vw-amarok-comfortline-2022', 'Dgvmhe7EfqR'],
-    ['ford-ranger-xls-2022', 'DgLm45oH9Ti'],
-    ['toyota-hilux-dx-2024', 'DgNZthloFn4'],
-    ['mercedes-190e-1986', 'DfiP1BLHw7L'],
-    ['vw-suran-comfortline-2018', 'DgtBvw4EdCR'],
-    ['vw-suran-highline-2016', 'DgQKoKkIFQy'],
-    ['citroen-berlingo-2020', 'DgQtCzbIPgj'],
-    ['renault-kangoo-2015', 'DgbAO47oNtr'],
-    ['toyota-hilux-sr-2026', 'DgI0lD2H_We'],
-    ['nissan-frontier-2018', 'DgK2zI4n8Rr'],
-    ['ford-ecosport-2018', 'Dffx9eCoMfC'],
+    // disponibles
+    ['gwm-haval-h6-hev-0km', 'Dg0stAikjJc'],
+    ['mercedes-a250-amg-2017', 'DgusHh5kfkt'],
+    ['ford-ranger-limited-2018', 'DgdbJDPErOq'],
+    ['bmw-125i-sportive-2009', 'Df2_ttGGTMx'],
+    ['honda-hrv-ex-2017', 'DgLWGppoOyx'],
+    ['peugeot-208-feline-2024', 'Df0QsowGStz'],
+    ['toyota-corolla-grs-2021', 'DfCc7RmEezB'],
+    ['citroen-c3-feel-2017', 'DfUlG-PoFp-'],
   ];
-  const ONLY = window.__PP_ONLY; // opcional: ['renault-kangoo-2015'] para bajar uno solo
+  const ONLY = window.__FA_ONLY; // opcional: window.__FA_ONLY = ['honda-hrv-ex-2017'] antes de pegar
+
+  if (!location.pathname.startsWith(`/${PERFIL}`)) {
+    console.error(`Abrí https://www.instagram.com/${PERFIL}/ (la grilla) y volvé a pegar el script.`);
+    return;
+  }
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const label = (b) => b.getAttribute('aria-label') || b.querySelector('svg')?.getAttribute('aria-label') || '';
@@ -57,15 +66,14 @@
     }
   }
 
-  // El modal muestra una versión chica (320–480 px); el srcset trae hasta 1080 px.
   function largest(im) {
-    const candidates = (im.srcset || '')
+    const c = (im.srcset || '')
       .split(',')
-      .map((part) => part.trim().split(/\s+/))
-      .filter(([url]) => url)
-      .map(([url, w]) => ({ url, w: parseInt(w, 10) || 0 }))
+      .map((p) => p.trim().split(/\s+/))
+      .filter(([u]) => u)
+      .map(([u, w]) => ({ u, w: parseInt(w, 10) || 0 }))
       .sort((a, b) => b.w - a.w);
-    return candidates[0]?.url || im.currentSrc || im.src;
+    return c[0]?.u || im.currentSrc || im.src;
   }
 
   async function collectCarousel() {
@@ -102,7 +110,7 @@
     c.width = Math.round(bm.width * scale);
     c.height = Math.round(bm.height * scale);
     c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
-    return new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84));
+    return new Promise((r) => c.toBlob(r, 'image/jpeg', 0.86));
   }
 
   function save(blob, name) {
@@ -122,20 +130,17 @@
     await waitForPost();
     let all = await collectCarousel();
     if (all.length < 2) { await sleep(2500); all = await collectCarousel(); }
-    const clean = all.slice(1, 1 + MAX_FOTOS); // slide 1 = flyer con texto
+    const start = SALTEAR_PRIMERA ? 1 : 0;
+    const fotos = all.slice(start, start + MAX_FOTOS);
     let n = 0;
-    for (const src of clean) {
+    for (const src of fotos) {
       n++;
-      if (!DRY_RUN) {
-        save(await toJpeg(src), `${id}-${n}.jpg`);
-        await sleep(600);
-      }
+      save(await toJpeg(src), `${id}-${n}.jpg`);
+      await sleep(600);
     }
-    report.push({ id, slides: all.length, descargadas: DRY_RUN ? 0 : n, limpias: clean.length });
+    report.push({ id, slides: all.length, descargadas: n });
     history.back();
     await sleep(1500);
   }
   console.table(report);
-  window.__PP_REPORT = report;
-  return report;
 })();

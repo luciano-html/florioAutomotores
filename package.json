@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5174",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4174"
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "capturas": "node scripts/capturas.mjs"
   },
   "dependencies": {
     "@fontsource/chivo": "^5.3.1",
@@ -23,6 +24,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.66.0",
     "sharp": "^0.35.6",
     "typescript": "^5.6.3",
     "vite": "^6.0.3"
