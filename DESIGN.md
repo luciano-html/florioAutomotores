@@ -45,7 +45,7 @@ La demo tiene una portada (`index.html`) para elegir entre tres propuestas que c
 
 | Propuesta | Archivo | Base | Tipografía |
 |---|---|---|---|
-| Ingeniería / tech (principal) | `v3.html` | Grafito `#14161a` | IBM Plex Sans Condensed + Plex Mono |
+| Ingeniería / tech (principal) | `v3.html` | Grafito `#14161a`, estructura en azul Florio `#1f3c78` (texto sobre grafito `#a9bde3`) | IBM Plex Sans Condensed + Plex Mono |
 | Claridad corporativa | `v2.html` | Blanco, como el logo | Hanken Grotesk |
 | Premium geométrico | `v4.html` | Azul oscuro derivado del marco | Chivo |
 
@@ -76,10 +76,10 @@ La portada, `ventajas.html`, el mapa de locales, la ficha y el panel `#admin` us
 
 ## Componentes clave
 
-- **Tarjeta (`VariantCard`)**: foto 4:5 recortada, badge "0 KM" en rojo o estado no disponible, datos en `dl`. En 0 KM no se muestran año ni km.
-- **Filtro 0 KM / Usados**: radios "Todos · 0 KM · Usados" antes de la categoría. El menú lateral cuenta unidades de cada uno.
-- **Ficha (`VehicleModal`)**: carrusel con `scroll-snap`, badges de estado y "0 KM", datos, y un bloque **"Consultá por WhatsApp con el vendedor que prefieras"** con los tres vendedores (nombre + número). El mensaje saluda al vendedor por su nombre.
-- **Hero**: destacados por `featuredRank`, encuadre por unidad en `heroFraming.ts` (las fotos de Instagram son verticales).
+- **Tarjeta (`VariantCard`)**: foto 4:5 recortada, badge "0 KM" en rojo o estado no disponible, datos en `dl`. En 0 KM no se muestran año ni km. El botón verde "Consultar" no va a un número fijo: abre la ficha en la elección de vendedor, con foco en el primero.
+- **Filtro 0 KM / Usados**: radios "Todos · 0 KM · Usados" antes de la categoría. El menú lateral cuenta unidades de cada uno. En celular (≤720 px) solo quedan a la vista el buscador y 0 KM / Usados; categoría, marca, año y km se abren con "Más filtros" (con contador de filtros activos), para que el primer auto entre en pantalla.
+- **Ficha (`VehicleModal`)**: carrusel con `scroll-snap`, badges de estado y "0 KM", datos, y un bloque **"Consultá por WhatsApp con el vendedor que prefieras"** con los tres vendedores (nombre + número), justo debajo del precio y antes de los datos. El mensaje saluda al vendedor por su nombre.
+- **Hero**: destacados por `featuredRank`, encuadre por unidad en `heroFraming.ts` (las fotos de Instagram son verticales). "Conocé más" es la acción principal: rojo Florio con texto blanco en las tres propuestas.
 - **Locales (`ShowroomMap`)**: mapa Leaflet con 2 pines, horarios ("a confirmar") y los tres vendedores en verde.
 
 ## Do's and Don'ts

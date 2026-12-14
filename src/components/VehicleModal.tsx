@@ -21,14 +21,18 @@ interface VehicleModalProps {
   vehicle: Vehicle | null;
   config: DealershipConfig;
   onClose: () => void;
+  /** Abrir la ficha directo en la elección de vendedor (botón "Consultar" de la tarjeta) */
+  focusSellers?: boolean;
 }
 
 export const VehicleModal: React.FC<VehicleModalProps> = ({
   vehicle,
   config,
   onClose,
+  focusSellers = false,
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const sellersRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const programmaticTargetRef = useRef<number | null>(null);
@@ -38,6 +42,19 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [settledAnnouncement, setSettledAnnouncement] = useState('');
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  // Desde el botón "Consultar" de la tarjeta: llevar a los vendedores y enfocar el primero.
+  useEffect(() => {
+    if (!vehicle || !focusSellers) return;
+    const t = window.setTimeout(() => {
+      const box = sellersRef.current;
+      if (!box) return;
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      box.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [vehicle, focusSellers]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -379,6 +396,37 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                 </p>
               )}
 
+              {vehicle.status === 'vendido' ? (
+                <span className="btn-primary" style={{ width: '100%', opacity: 0.55, pointerEvents: 'none' }}>
+                  Unidad ya vendida
+                </span>
+              ) : (
+                <div ref={sellersRef} className="detail-sellers" role="group" aria-labelledby={`${titleId}-sellers`}>
+                  <p id={`${titleId}-sellers`} className="detail-sellers-title">
+                    Consultá por WhatsApp con el vendedor que prefieras
+                  </p>
+                  <ul>
+                    {config.sellers.map((seller) => (
+                      <li key={seller.id}>
+                        <a
+                          href={buildWhatsAppVehicleUrl(vehicle, config, seller)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="detail-seller"
+                          aria-label={`Consultar por ${vehicle.brand} ${vehicle.model} con ${seller.name} por WhatsApp (${seller.display})`}
+                        >
+                          <WhatsAppIcon size={20} />
+                          <span>
+                            <strong>{seller.name}</strong>
+                            <small className="tabular">{seller.display}</small>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="detail-specs-grid">
                 {isZeroKm(vehicle) ? (
                   <div className="detail-spec-box">
@@ -422,36 +470,6 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                 </ul>
               )}
 
-              {vehicle.status === 'vendido' ? (
-                <span className="btn-primary" style={{ width: '100%', opacity: 0.55, pointerEvents: 'none' }}>
-                  Unidad ya vendida
-                </span>
-              ) : (
-                <div className="detail-sellers" role="group" aria-labelledby={`${titleId}-sellers`}>
-                  <p id={`${titleId}-sellers`} className="detail-sellers-title">
-                    Consultá por WhatsApp con el vendedor que prefieras
-                  </p>
-                  <ul>
-                    {config.sellers.map((seller) => (
-                      <li key={seller.id}>
-                        <a
-                          href={buildWhatsAppVehicleUrl(vehicle, config, seller)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="detail-seller"
-                          aria-label={`Consultar por ${vehicle.brand} ${vehicle.model} con ${seller.name} por WhatsApp (${seller.display})`}
-                        >
-                          <WhatsAppIcon size={20} />
-                          <span>
-                            <strong>{seller.name}</strong>
-                            <small className="tabular">{seller.display}</small>
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           </div>
         </div>

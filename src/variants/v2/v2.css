@@ -65,7 +65,7 @@ html[data-variant='v2'] {
   letter-spacing: 0.04em;
 }
 .vx[data-variant='v2'] .vx-pill:hover {
-  background: var(--vx-brand);
+  background: var(--vx-accent-hover);
   color: #fff;
 }
 .vx[data-variant='v2'] .vx-marker[aria-current='true'] .vx-marker-fill {

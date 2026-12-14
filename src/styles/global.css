@@ -2228,7 +2228,8 @@ dialog.lightbox-dialog[open] {
 
 /* Ficha: los 3 vendedores de Florio para elegir con quién consultar */
 .detail-sellers {
-  margin-top: 0.25rem;
+  margin: 0.25rem 0 1.25rem;
+  scroll-margin: 1.5rem;
 }
 .detail-sellers-title {
   margin: 0 0 0.6rem;

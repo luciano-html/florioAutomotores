@@ -51,6 +51,13 @@ export function VariantApp({ variant }: { variant: VariantId }) {
   const [navSection, setNavSection] = useState<NavSectionId>('catalogo');
   const [navLevel, setNavLevel] = useState<1 | 2>(1);
   const [view, setView] = useState<'cards' | 'list'>('cards');
+  const [contactFocus, setContactFocus] = useState(false);
+  const [moreFilters, setMoreFilters] = useState(false);
+  const extraFilters =
+    (app.filters.category !== 'Todas' ? 1 : 0) +
+    (app.filters.brand !== 'Todas' ? 1 : 0) +
+    (app.filters.minYear > 0 ? 1 : 0) +
+    (app.filters.maxKm < 250000 ? 1 : 0);
 
   const sections = useMemo(() => buildNavSections(vehicles, config), [vehicles, config]);
   const { setNavPaused } = app;
@@ -414,6 +421,18 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                         </div>
                       </fieldset>
 
+                      <button
+                        type="button"
+                        className="vx-more-toggle"
+                        aria-expanded={moreFilters}
+                        aria-controls="vx-filters-more"
+                        onClick={() => setMoreFilters((o) => !o)}
+                      >
+                        {moreFilters ? 'Menos filtros' : 'Más filtros'}
+                        {extraFilters > 0 && <span className="vx-more-count tabular">{extraFilters}</span>}
+                      </button>
+
+                      <div id="vx-filters-more" className="vx-filters-more" data-open={moreFilters}>
                       <fieldset className="vx-field vx-cats">
                         <legend>Categoría</legend>
                         <div>
@@ -480,6 +499,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                           <option value={200000}>Hasta 200.000 km</option>
                         </select>
                       </div>
+                      </div>
 
                       <div className="vx-filter-foot">
                         {vehicles.some((v) => v.status === 'vendido') && (
@@ -518,7 +538,20 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                   ) : (
                     <div className="vx-grid" data-view={view}>
                       {app.filteredVehicles.map((v, i) => (
-                        <VariantCard key={v.id} vehicle={v} config={config} index={i} onSelect={app.setSelectedVehicle} />
+                        <VariantCard
+                          key={v.id}
+                          vehicle={v}
+                          config={config}
+                          index={i}
+                          onSelect={(veh) => {
+                            setContactFocus(false);
+                            app.setSelectedVehicle(veh);
+                          }}
+                          onContact={(veh) => {
+                            setContactFocus(true);
+                            app.setSelectedVehicle(veh);
+                          }}
+                        />
                       ))}
                     </div>
                   )}
@@ -623,7 +656,15 @@ export function VariantApp({ variant }: { variant: VariantId }) {
         )}
       </div>
 
-      <VehicleModal vehicle={app.selectedVehicle} config={config} onClose={() => app.setSelectedVehicle(null)} />
+      <VehicleModal
+        vehicle={app.selectedVehicle}
+        config={config}
+        focusSellers={contactFocus}
+        onClose={() => {
+          setContactFocus(false);
+          app.setSelectedVehicle(null);
+        }}
+      />
     </>
   );
 }

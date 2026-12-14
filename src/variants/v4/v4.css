@@ -79,7 +79,7 @@ html[data-variant='v4'] {
   padding-inline: 2.2rem;
 }
 .vx[data-variant='v4'] .vx-pill:hover {
-  background: var(--vx-accent);
+  background: var(--vx-accent-hover);
 }
 .vx[data-variant='v4'] .vx-icon-btn {
   border-radius: 0;

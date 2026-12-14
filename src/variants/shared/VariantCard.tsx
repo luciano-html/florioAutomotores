@@ -1,15 +1,17 @@
 import { DealershipConfig, Vehicle } from '../../types/vehicle';
 import { WhatsAppIcon } from '../../components/Icons';
-import { buildWhatsAppVehicleUrl, formatVehiclePrice, formatYear, formatYearKm, getStatusLabel, isZeroKm } from '../../utils/whatsapp';
+import { formatVehiclePrice, formatYear, formatYearKm, getStatusLabel, isZeroKm } from '../../utils/whatsapp';
 
 interface Props {
   vehicle: Vehicle;
   config: DealershipConfig;
   index: number;
   onSelect: (v: Vehicle) => void;
+  /** Abre la ficha en la elección de vendedor */
+  onContact: (v: Vehicle) => void;
 }
 
-export function VariantCard({ vehicle, config, index, onSelect }: Props) {
+export function VariantCard({ vehicle, config, index, onSelect, onContact }: Props) {
   const isSold = vehicle.status === 'vendido';
   const zeroKm = isZeroKm(vehicle);
   const cover = vehicle.images[0] || '';
@@ -94,15 +96,15 @@ export function VariantCard({ vehicle, config, index, onSelect }: Props) {
               Vendido
             </span>
           ) : (
-            <a
+            <button
+              type="button"
               className="vx-btn vx-btn-wa"
-              href={buildWhatsAppVehicleUrl(vehicle, config)}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={() => onContact(vehicle)}
+              aria-label={`Consultar por WhatsApp por ${vehicle.brand} ${vehicle.model}: elegí con qué vendedor de ${config.businessName} hablar`}
             >
               <WhatsAppIcon size={17} />
               Consultar
-            </a>
+            </button>
           )}
         </div>
       </div>

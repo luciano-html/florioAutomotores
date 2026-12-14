@@ -12,6 +12,7 @@
   /* Rojo Florio: acción principal. Verde Florio (oscurecido para AA con texto blanco): WhatsApp y "Disponible". */
   --vx-accent: #c41a1e;
   --vx-accent-ink: #ffffff;
+  --vx-accent-hover: #a51418;
   --vx-accent-text: #ff8a8a;
   --vx-wa: #1f7a35;
   --vx-wa-ink: #ffffff;
@@ -457,15 +458,15 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 2rem;
-  background: #fff;
-  color: #1b2236;
+  background: var(--vx-accent);
+  color: var(--vx-accent-ink);
   border-radius: var(--vx-pill-radius);
   font-weight: 600;
   font-size: 1rem;
   transition: background 100ms ease-in-out, color 100ms ease-in-out;
 }
 .vx-pill:hover {
-  background: var(--vx-accent);
+  background: var(--vx-accent-hover);
   color: var(--vx-accent-ink);
 }
 
@@ -1020,6 +1021,39 @@ main#inicio {
 @media (max-width: 420px) {
   .vx-filters form {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Filtros plegables: en escritorio todo a la vista; en celular, 0 KM / Usados y el buscador quedan
+   arriba y el resto se abre con "Más filtros", así el primer auto entra en la pantalla. */
+.vx-more-toggle {
+  display: none;
+}
+.vx-filters-more {
+  display: contents;
+}
+@media (max-width: 720px) {
+  .vx-more-toggle {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border: 1px solid var(--vx-line);
+    color: var(--vx-ink);
+    font-weight: 600;
+  }
+  .vx-more-count {
+    min-width: 1.4rem;
+    padding: 0 0.35rem;
+    background: var(--vx-accent);
+    color: var(--vx-accent-ink);
+    font-size: 0.8rem;
+    line-height: 1.4rem;
+  }
+  .vx-filters-more[data-open='false'] {
+    display: none;
   }
 }
 
