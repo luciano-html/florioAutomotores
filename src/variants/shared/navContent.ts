@@ -33,7 +33,7 @@ export const NAV_ORDER: { id: NavSectionId; label: string }[] = [
   { id: 'catalogo', label: 'Catálogo' },
   { id: 'marcas', label: 'Marcas' },
   { id: 'financiacion', label: 'Financiación y Canje' },
-  { id: 'sucursales', label: 'Sucursales' },
+  { id: 'sucursales', label: 'Locales' },
   { id: 'contacto', label: 'Contacto' },
 ];
 
@@ -69,7 +69,7 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
       links: brands.map(([brand, n]) => ({
         id: `brand-${brand}`,
         label: brand,
-        meta: `${n} ${n === 1 ? 'unidad' : 'unidades'}`,
+        meta: n > 1 ? `${n} unidades` : undefined,
         action: { type: 'brand', brand } as NavAction,
       })),
     },
@@ -100,7 +100,7 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
     },
     {
       id: 'sucursales',
-      label: 'Sucursales',
+      label: 'Locales',
       links: [
         ...config.branches.map((b) => ({
           id: `branch-${b.id}`,

@@ -5,17 +5,18 @@ import { formatVehiclePrice, formatYear, formatYearKm, getStatusLabel, isZeroKm 
 interface Props {
   vehicle: Vehicle;
   config: DealershipConfig;
-  index: number;
   onSelect: (v: Vehicle) => void;
   /** Abre la ficha en la elección de vendedor */
   onContact: (v: Vehicle) => void;
+  /** Mostrar el local solo cuando el stock está repartido en más de uno */
+  showLocation: boolean;
 }
 
-export function VariantCard({ vehicle, config, index, onSelect, onContact }: Props) {
+export function VariantCard({ vehicle, config, onSelect, onContact, showLocation }: Props) {
   const isSold = vehicle.status === 'vendido';
   const zeroKm = isZeroKm(vehicle);
   const cover = vehicle.images[0] || '';
-  const km = zeroKm ? '0' : vehicle.km.toLocaleString('es-AR');
+  const km = vehicle.km.toLocaleString('es-AR');
   // Miniatura de 540 px de la misma foto (scripts/miniaturas-tarjetas.js); si no existe, se usa la original.
   const thumb = /^\.\/vehicles\/[^/]+-1\.jpg$/.test(cover) ? cover.replace('./vehicles/', './vehicles/thumbs/') : null;
 
@@ -46,9 +47,6 @@ export function VariantCard({ vehicle, config, index, onSelect, onContact }: Pro
             {getStatusLabel(vehicle.status)}
           </span>
         )}
-        <span className="vx-card-index tabular" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
       </button>
 
       <div className="vx-card-body">
@@ -63,29 +61,38 @@ export function VariantCard({ vehicle, config, index, onSelect, onContact }: Pro
         </p>
 
         <dl className="vx-specs tabular">
-          <div>
-            <dt>Año</dt>
-            <dd>{formatYear(vehicle)}</dd>
-          </div>
-          <div>
-            <dt>Km</dt>
-            <dd>{km}</dd>
-          </div>
+          {zeroKm ? (
+            <div className="vx-spec-wide">
+              <dt>Condición</dt>
+              <dd>0 KM</dd>
+            </div>
+          ) : (
+            <>
+              <div>
+                <dt>Año</dt>
+                <dd>{vehicle.year}</dd>
+              </div>
+              <div>
+                <dt>Km</dt>
+                <dd>{km}</dd>
+              </div>
+            </>
+          )}
           <div>
             <dt>Caja</dt>
             <dd>{vehicle.transmission}</dd>
           </div>
-          <div>
-            <dt>Combustible</dt>
-            <dd>{vehicle.fuel}</dd>
-          </div>
-          <div>
-            <dt>Sede</dt>
-            <dd>{vehicle.location ?? config.address}</dd>
-          </div>
+          {showLocation && (
+            <div>
+              <dt>Local</dt>
+              <dd>{vehicle.location ?? config.address}</dd>
+            </div>
+          )}
         </dl>
 
-        <p className="vx-card-price tabular">{formatVehiclePrice(vehicle)}</p>
+        <p className="vx-card-price tabular" data-mode={vehicle.priceMode}>
+          {vehicle.priceMode === 'consultar' ? 'Precio a consultar' : formatVehiclePrice(vehicle)}
+        </p>
 
         <div className="vx-card-actions">
           <button type="button" className="vx-btn vx-btn-ghost" onClick={() => onSelect(vehicle)}>

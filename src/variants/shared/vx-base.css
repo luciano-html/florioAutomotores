@@ -191,6 +191,14 @@
 .vx-bar-link[aria-expanded='true'] {
   opacity: 1;
 }
+/* los ítems que abren el menú lateral llevan flecha; los que bajan a una sección, no */
+.vx-bar-caret {
+  margin-left: 0.3rem;
+  transition: rotate 160ms;
+}
+.vx-bar-link[aria-expanded='true'] .vx-bar-caret {
+  rotate: 180deg;
+}
 
 .vx-bar-search {
   margin-left: auto;
@@ -760,9 +768,6 @@
   background: #eab308;
   color: #120d02;
 }
-.vx-card-index {
-  display: none;
-}
 .vx-card-body {
   display: flex;
   flex-direction: column;
@@ -795,6 +800,12 @@
   font-weight: 700;
   font-size: 1.1rem;
   margin-top: 0.35rem;
+}
+/* sin precio publicado: texto discreto, para no competir con el botón "Consultar" */
+.vx-card-price[data-mode='consultar'] {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--vx-ink-2);
 }
 .vx-card-actions {
   display: grid;
@@ -842,6 +853,11 @@
 }
 .vx-empty h3 {
   font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.vx-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Secciones que reutilizan componentes base (mapa, panel de gestión): se mantienen con su aspecto navy. */
@@ -898,6 +914,14 @@ main#inicio {
 .vx-footer-brand strong {
   color: var(--vx-ink);
 }
+.vx-footer-sellers {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.9rem;
+}
+.vx-footer-sellers > span {
+  white-space: nowrap;
+}
 .vx-footer-links {
   display: flex;
   align-items: center;
@@ -922,6 +946,15 @@ main#inicio {
   gap: 4px;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.8rem;
+  transition: translate 220ms var(--vx-ease), opacity 220ms;
+}
+.vx-switcher[data-hidden='true'] {
+  translate: 0 calc(100% + 1rem);
+  opacity: 0;
+}
+.vx-switcher:focus-within {
+  translate: 0 0;
+  opacity: 1;
 }
 .vx-switcher-toggle {
   min-height: 32px;
@@ -965,7 +998,8 @@ main#inicio {
   .vx-burger {
     display: grid;
   }
-  .vx-bar-search {
+  .vx-bar-search,
+  .vx-bar-nav + .vx-bar-search {
     margin-left: auto;
   }
 }
@@ -1069,76 +1103,72 @@ main#inicio {
   gap: 2rem clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
-.vx-finance-lead {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.25rem);
-}
-.vx-finance-figure {
-  flex: none;
-  font-family: var(--vx-font-display);
-  font-style: var(--vx-title-style);
-  font-weight: var(--vx-title-weight);
-  font-size: clamp(4.5rem, 12vw, 9rem);
-  line-height: 0.85;
-  letter-spacing: var(--vx-title-tracking);
-  color: var(--vx-accent-text);
-}
-.vx-finance h2 {
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+.vx-finance-lead h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  max-width: 22ch;
   text-wrap: balance;
 }
 .vx-finance-lead p {
+  max-width: 52ch;
   color: var(--vx-ink-2);
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
 }
 .vx-finance-cta {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   min-height: 48px;
   padding-inline: 1.4rem;
 }
+/* "Tomamos tu usado" y "Consignaciones": acciones de WhatsApp, por eso verdes */
 .vx-finance-more {
   display: grid;
   gap: 0.75rem;
 }
 .vx-finance-more a {
-  display: grid;
-  gap: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   padding: 0.9rem 1.1rem;
   min-height: 64px;
-  border: 1px solid var(--vx-line);
+  background: var(--vx-wa);
+  color: var(--vx-wa-ink);
   border-radius: var(--vx-radius);
   text-decoration: none;
-  transition: border-color 160ms;
+  transition: filter 160ms;
 }
 .vx-finance-more a:hover {
-  border-color: var(--vx-accent);
+  filter: brightness(1.1);
 }
-.vx-finance-more span {
-  font-size: 0.9rem;
-  color: var(--vx-ink-2);
+.vx-finance-more a > span {
+  display: grid;
+  gap: 0.15rem;
+}
+.vx-finance-more small {
+  font-size: 0.88rem;
+  opacity: 0.92;
 }
 @media (max-width: 900px) {
   .vx-finance-inner {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 520px) {
-  .vx-finance-lead {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
 
 /* mapa y sucursales: reutiliza el componente base, con tipografía y variables de cada variante */
 .vx .vx-map {
+  --font-display: var(--vx-font-display);
+  --font-body: var(--vx-font-body);
   font-family: var(--vx-font-body);
+}
+.vx .vx-map .container {
+  width: 100%;
+  max-width: var(--vx-wrap);
+  padding-inline: var(--vx-pad);
 }
 .vx .vx-map :is(h1, h2, h3, h4) {
   font-family: var(--vx-font-display);
   font-style: var(--vx-title-style);
   font-weight: var(--vx-title-weight);
   letter-spacing: var(--vx-title-tracking);
+  text-transform: var(--vx-title-transform);
 }
 
 /* móvil: marcadores a 44 px y controles en dos filas, para no pegarse al botón "Conocé más" */

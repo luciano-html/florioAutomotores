@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminPanel } from '../../components/AdminPanel';
 import {
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   InstagramIcon,
@@ -60,6 +61,10 @@ export function VariantApp({ variant }: { variant: VariantId }) {
     (app.filters.maxKm < 250000 ? 1 : 0);
 
   const sections = useMemo(() => buildNavSections(vehicles, config), [vehicles, config]);
+  const showLocation = useMemo(
+    () => new Set(vehicles.map((v) => v.location ?? config.address)).size > 1,
+    [vehicles, config.address]
+  );
   const { setNavPaused } = app;
   useEffect(() => setNavPaused(navOpen), [navOpen, setNavPaused]);
 
@@ -173,6 +178,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                   onClick={() => openSection(item.id)}
                 >
                   {item.label}
+                  <ChevronDownIcon size={14} className="vx-bar-caret" />
                 </button>
               );
             })}
@@ -478,9 +484,8 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                           onChange={(e) => app.setFilters((p) => ({ ...p, minYear: Number(e.target.value) }))}
                         >
                           <option value={0}>Todos los años</option>
-                          <option value={2022}>2022 o más nuevo</option>
-                          <option value={2019}>2019 o más nuevo</option>
-                          <option value={2015}>2015 o más nuevo</option>
+                          <option value={2020}>2020 o más nuevo</option>
+                          <option value={2017}>2017 o más nuevo</option>
                           <option value={2012}>2012 o más nuevo</option>
                         </select>
                       </div>
@@ -531,18 +536,32 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                     <div className="vx-empty">
                       <h3>Ninguna unidad coincide con esos filtros</h3>
                       <p>Probá ampliar el año o el kilometraje, o escribinos por WhatsApp y te avisamos apenas ingrese lo que buscás.</p>
-                      <button type="button" className="vx-btn vx-btn-ghost" onClick={app.resetFilters}>
-                        Restablecer filtros
-                      </button>
+                      <div className="vx-empty-actions">
+                        <button type="button" className="vx-btn vx-btn-ghost" onClick={app.resetFilters}>
+                          Limpiar filtros
+                        </button>
+                        <a
+                          className="vx-btn vx-btn-wa"
+                          href={buildWhatsAppGeneralUrl(
+                            config,
+                            `Hola ${config.businessName}! Estoy buscando un auto que no encontré en el catálogo web. ¿Me avisan si ingresa?`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <WhatsAppIcon size={17} />
+                          Avisame si ingresa
+                        </a>
+                      </div>
                     </div>
                   ) : (
                     <div className="vx-grid" data-view={view}>
-                      {app.filteredVehicles.map((v, i) => (
+                      {app.filteredVehicles.map((v) => (
                         <VariantCard
                           key={v.id}
                           vehicle={v}
                           config={config}
-                          index={i}
+                          showLocation={showLocation}
                           onSelect={(veh) => {
                             setContactFocus(false);
                             app.setSelectedVehicle(veh);
@@ -561,25 +580,23 @@ export function VariantApp({ variant }: { variant: VariantId }) {
               <section id="financiacion" className="vx-finance" aria-labelledby="vx-finance-title">
                 <div className="vx-wrap vx-finance-inner">
                   <div className="vx-finance-lead">
-                    <p className="vx-finance-figure tabular" aria-hidden="true">
-                      0 KM
+                    <h2 id="vx-finance-title">Financiación, canje y consignaciones</h2>
+                    <p>
+                      0 KM con entrega inmediata y usados seleccionados, en{' '}
+                      {config.branches.map((b) => b.address).join(' y ')}.
                     </p>
-                    <div>
-                      <h2 id="vx-finance-title">0 KM y usados, con financiación disponible</h2>
-                      <p>Entrega inmediata en 0 KM y tu usado como parte de pago, en {config.branches.map((b) => b.address).join(' y ')}.</p>
-                      <a
-                        className="vx-btn vx-btn-wa vx-finance-cta"
-                        href={buildWhatsAppGeneralUrl(
-                          config,
-                          `Hola ${config.businessName}! Quería consultar por la financiación.`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <WhatsAppIcon size={18} />
-                        Consultá tu financiación
-                      </a>
-                    </div>
+                    <a
+                      className="vx-btn vx-btn-wa vx-finance-cta"
+                      href={buildWhatsAppGeneralUrl(
+                        config,
+                        `Hola ${config.businessName}! Quería consultar por la financiación.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <WhatsAppIcon size={18} />
+                      Consultá tu financiación
+                    </a>
                   </div>
                   <ul className="vx-finance-more">
                     <li>
@@ -591,8 +608,11 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <strong>Tomamos tu usado</strong>
-                        <span>Lo cotizamos y lo dejás como parte de pago.</span>
+                        <WhatsAppIcon size={20} />
+                        <span>
+                          <strong>Tomamos tu usado</strong>
+                          <small>Lo cotizamos y lo dejás como parte de pago.</small>
+                        </span>
                       </a>
                     </li>
                     <li>
@@ -604,8 +624,11 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <strong>Consignaciones</strong>
-                        <span>Dejás tu auto con nosotros y lo vendemos por vos.</span>
+                        <WhatsAppIcon size={20} />
+                        <span>
+                          <strong>Consignaciones</strong>
+                          <small>Dejás tu auto con nosotros y lo vendemos por vos.</small>
+                        </span>
                       </a>
                     </li>
                   </ul>
@@ -628,8 +651,12 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                 <span>
                   {config.branches.map((b) => b.address).join(' · ')}, {config.city}
                 </span>
-                <span className="tabular">
-                  WhatsApp: {config.sellers.map((s) => `${s.name.split(' ')[0]} ${s.display}`).join(' · ')}
+                <span className="vx-footer-sellers tabular">
+                  {config.sellers.map((s) => (
+                    <span key={s.id}>
+                      {s.name.split(' ')[0]} {s.display}
+                    </span>
+                  ))}
                 </span>
               </div>
             </div>

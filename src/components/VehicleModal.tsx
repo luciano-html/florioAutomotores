@@ -388,7 +388,7 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                   marginBottom: vehicle.priceNote ? '0.2rem' : '0.75rem',
                 }}
               >
-                Valor: {formatVehiclePrice(vehicle)}
+                {vehicle.priceMode === 'consultar' ? 'Precio a consultar' : `Precio: ${formatVehiclePrice(vehicle)}`}
               </div>
               {vehicle.priceNote && (
                 <p style={{ color: 'var(--color-accent-text)', fontWeight: 600, fontSize: '0.92rem', marginBottom: '0.75rem' }}>

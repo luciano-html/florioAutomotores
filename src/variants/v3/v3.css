@@ -30,7 +30,6 @@ html[data-variant='v3'] {
 .vx[data-variant='v3'] .vx-specs dd,
 .vx[data-variant='v3'] .vx-card-price,
 .vx[data-variant='v3'] .vx-counter,
-.vx[data-variant='v3'] .vx-card-index,
 .vx[data-variant='v3'] .vx-chips {
   font-family: var(--vx-font-num);
 }
@@ -62,10 +61,10 @@ html[data-variant='v3'] {
 }
 .vx[data-variant='v3'] .vx-slide-brand {
   font-family: var(--vx-font-num);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: #cdd9f2;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #ffffff;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
   opacity: 1;
 }
@@ -75,15 +74,14 @@ html[data-variant='v3'] {
 .vx[data-variant='v3'] .vx-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
+  gap: 0.4rem;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
 }
 .vx[data-variant='v3'] .vx-chips li {
-  padding: 0.35rem 1rem;
-  border-left: 2px solid var(--vx-brand);
-  background: rgba(20, 22, 26, 0.7);
-  margin-right: 2px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(169, 189, 227, 0.45);
+  background: rgba(20, 22, 26, 0.72);
 }
 .vx[data-variant='v3'] .vx-pill {
   border-radius: 0;
@@ -115,16 +113,6 @@ html[data-variant='v3'] {
 .vx[data-variant='v3'] .vx-card-media {
   aspect-ratio: 4 / 3;
 }
-.vx[data-variant='v3'] .vx-card-index {
-  display: block;
-  position: absolute;
-  right: 0.75rem;
-  top: 0.75rem;
-  padding: 0.15rem 0.5rem;
-  background: rgba(20, 22, 26, 0.85);
-  font-size: 0.75rem;
-  color: var(--vx-brand);
-}
 .vx[data-variant='v3'] .vx-card-line,
 .vx[data-variant='v3'] .vx-card-version {
   display: none;
@@ -152,7 +140,7 @@ html[data-variant='v3'] {
   color: var(--vx-ink-2);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   align-self: center;
 }
 .vx[data-variant='v3'] .vx-specs dd {
@@ -161,6 +149,9 @@ html[data-variant='v3'] {
 }
 .vx[data-variant='v3'] .vx-card-price {
   color: var(--vx-brand);
+}
+.vx[data-variant='v3'] .vx-card-price[data-mode='consultar'] {
+  color: var(--vx-ink-2);
 }
 .vx[data-variant='v3'] .vx-badge {
   font-family: var(--vx-font-num);
@@ -222,7 +213,7 @@ html[data-variant='v3'] {
   }
   .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-body {
     display: grid;
-    grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr) 100px 250px;
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr) 140px 250px;
     grid-template-areas:
       'cat specs price actions'
       'title specs price actions'
@@ -245,7 +236,7 @@ html[data-variant='v3'] {
   .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs {
     grid-area: specs;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
     margin: 0;
     border-top: 0;
@@ -258,6 +249,10 @@ html[data-variant='v3'] {
   }
   .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-specs dd {
     text-align: left;
+  }
+  /* 0 KM ocupa el lugar de Año + Km, así Caja queda en la misma columna que en los usados */
+  .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-spec-wide {
+    grid-column: span 2;
   }
   .vx[data-variant='v3'] .vx-grid[data-view='list'] .vx-card-price {
     grid-area: price;
@@ -285,9 +280,4 @@ html[data-variant='v3'] {
   --color-border-strong: #3a404c;
   --color-accent-vivid: #a9bde3;
   --color-accent-text: #cdd9f2;
-}
-.vx[data-variant='v3'] .vx-finance-figure {
-  font-family: var(--vx-font-num);
-  color: var(--vx-brand);
-  font-weight: 500;
 }

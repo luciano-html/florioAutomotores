@@ -156,7 +156,3 @@ html[data-variant='v2'] {
   --color-accent-vivid: #1f3c78;
   --color-accent-text: #1f3c78;
 }
-.vx[data-variant='v2'] .vx-finance-figure {
-  color: var(--vx-brand);
-  font-weight: 200;
-}
