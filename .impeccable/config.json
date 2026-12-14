@@ -1,0 +1,27 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "ibm plex sans condensed",
+        "createdAt": "2026-12-12T13:30:25.583Z",
+        "reason": "Intentional: each landing card previews its proposal's typeface; user approved these fonts with the briefs (usa @fontsource)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-12T13:30:25.679Z",
+        "reason": "Intentional: each landing card previews its proposal's typeface; user approved these fonts with the briefs (usa @fontsource)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "chivo",
+        "createdAt": "2026-12-12T13:30:25.791Z",
+        "reason": "Intentional: each landing card previews its proposal's typeface; user approved these fonts with the briefs (usa @fontsource)"
+      }
+    ]
+  }
+}

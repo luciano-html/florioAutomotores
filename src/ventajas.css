@@ -1,0 +1,101 @@
+/* Documento de ventajas del catálogo (versión web de docs/ventajas-catalogo-web.md). */
+@import './styles/fonts.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #070b2e;
+  color: #fff;
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+main {
+  width: min(720px, 100%);
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #cdd1f2;
+}
+header {
+  margin: 1.5rem 0 1rem;
+}
+h1,
+h2 {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h1 {
+  margin: 1rem 0;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+header p,
+dd + dd {
+  color: #cdd1f2;
+}
+section {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #25307a;
+}
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffb468;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+dl {
+  margin: 1rem 0 1.5rem;
+}
+dl div {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #25307a;
+}
+dt {
+  color: #a0a7d6;
+}
+dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+li {
+  margin-bottom: 0.4rem;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 1rem;
+  padding: 0 1.4rem;
+  background: #ec8a2c;
+  color: #0a0f3d;
+  font-weight: 600;
+  text-decoration: none;
+}
