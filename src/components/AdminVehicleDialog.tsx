@@ -4,6 +4,7 @@ import {
   PriceMode,
   Vehicle,
   VehicleCategory,
+  VehicleCondition,
   VehicleStatus,
 } from '../types/vehicle';
 import { compressImageFile } from '../utils/imageUpload';
@@ -22,6 +23,7 @@ interface FormState {
   model: string;
   version: string;
   category: VehicleCategory;
+  condition: VehicleCondition;
   year: string;
   km: string;
   priceMode: PriceMode;
@@ -59,6 +61,7 @@ function createEmptyState(): FormState {
     model: '',
     version: '',
     category: 'Auto',
+    condition: 'usado',
     year: '2022',
     km: '',
     priceMode: 'consultar',
@@ -99,6 +102,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
         model: editingVehicle.model,
         version: editingVehicle.version,
         category: editingVehicle.category,
+        condition: editingVehicle.condition ?? 'usado',
         year: String(editingVehicle.year),
         km: String(editingVehicle.km),
         priceMode: editingVehicle.priceMode,
@@ -180,7 +184,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
     const brand = form.brand.trim();
     const model = form.model.trim();
     const yearNum = Number.parseInt(form.year, 10);
-    const kmNum = Number.parseInt(form.km.replace(/\D/g, ''), 10);
+    const kmNum = form.condition === '0km' ? 0 : Number.parseInt(form.km.replace(/\D/g, ''), 10);
 
     if (!brand || !model) {
       setFormError('Completá la marca y el modelo del vehículo.');
@@ -192,7 +196,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
       return;
     }
     if (Number.isNaN(kmNum) || kmNum < 0) {
-      setFormError('Ingresá el kilometraje del vehículo (usá 0 si es 0km).');
+      setFormError('Ingresá el kilometraje del vehículo (o elegí "0 KM" en Condición).');
       return;
     }
 
@@ -202,14 +206,10 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
       return;
     }
 
-    const fallbackPhoto =
-      form.category === 'Pick-up'
-        ? './vehicles/vw-amarok-comfortline-2022-1.jpg'
-        : form.category === 'SUV'
-        ? './vehicles/ford-ecosport-2018-1.jpg'
-        : form.category === 'Utilitario'
-        ? './vehicles/citroen-berlingo-2020-1.jpg'
-        : './vehicles/vw-suran-comfortline-2018-1.jpg';
+    if (form.images.length === 0) {
+      setFormError('Cargá al menos una foto real de la unidad.');
+      return;
+    }
 
     const highlights = form.highlightsText
       .split('\n')
@@ -226,6 +226,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
       model,
       version: form.version.trim() || 'Versión Seleccionada',
       category: form.category,
+      condition: form.condition,
       year: yearNum,
       km: kmNum,
       priceMode: form.priceMode,
@@ -249,7 +250,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
         )} km reales, disponible en Pablo Palazzo Automotores, Santo Tomé.`,
       highlights:
         highlights.length > 0 ? highlights : ['Documentación lista para transferir'],
-      images: form.images.length > 0 ? form.images : [fallbackPhoto],
+      images: form.images,
       location: editingVehicle?.location,
       createdAt: editingVehicle?.createdAt ?? new Date().toISOString(),
     };
@@ -435,6 +436,24 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
             </div>
 
             <div className="field-group">
+              <label htmlFor="veh-condition" className="field-label">
+                Condición *
+              </label>
+              <select
+                id="veh-condition"
+                name="condition"
+                value={form.condition}
+                onChange={(e) => {
+                  setFormError('');
+                  setForm({ ...form, condition: e.target.value as VehicleCondition });
+                }}
+              >
+                <option value="usado">Usado</option>
+                <option value="0km">0 KM (no se muestran año ni km)</option>
+              </select>
+            </div>
+
+            <div className="field-group">
               <label htmlFor="veh-year" className="field-label">
                 Año *
               </label>
@@ -463,12 +482,13 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
                 name="km"
                 type="text"
                 inputMode="numeric"
-                value={form.km}
+                value={form.condition === '0km' ? '0' : form.km}
                 onChange={(e) => {
                   setFormError('');
                   setForm({ ...form, km: e.target.value });
                 }}
-                required
+                disabled={form.condition === '0km'}
+                required={form.condition !== '0km'}
                 placeholder="Ej. 92900"
               />
             </div>

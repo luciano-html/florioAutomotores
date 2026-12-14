@@ -6,12 +6,17 @@ export type PriceMode = 'consultar' | 'monto' | 'anticipo';
 
 export type CurrencyCode = 'USD' | 'ARS';
 
+/** 0 KM se muestra con badge "0 KM" en lugar del año y el kilometraje. */
+export type VehicleCondition = '0km' | 'usado';
+
 export interface Vehicle {
   id: string;
   brand: string;
   model: string;
   version: string;
   category: VehicleCategory;
+  condition: VehicleCondition;
+  /** En 0 KM es interno (orden y filtro); no se muestra. */
   year: number;
   km: number;
   priceMode: PriceMode;
@@ -40,11 +45,22 @@ export interface Branch {
   coords: [number, number];
 }
 
+export interface Seller {
+  id: string;
+  name: string;
+  /** Formato wa.me: 549 + área + número */
+  phone: string;
+  display: string;
+}
+
 export interface DealershipConfig {
   businessName: string;
+  /** WhatsApp de los botones generales (barra, hero, financiación) */
   whatsappNumber: string;
   whatsappDisplayPrimary: string;
   whatsappShortUrl: string;
+  /** Vendedores: la ficha de cada unidad muestra los tres para elegir */
+  sellers: Seller[];
   /** Vacío si el negocio no publica línea fija */
   landlinePhone: string;
   landlineDisplay: string;
@@ -62,6 +78,7 @@ export interface DealershipConfig {
 export interface CatalogFilters {
   query: string;
   category: 'Todas' | VehicleCategory;
+  condition: 'Todos' | VehicleCondition;
   brand: string;
   minYear: number;
   maxKm: number;

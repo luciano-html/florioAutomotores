@@ -7,6 +7,7 @@ import { getHeroFraming } from './heroFraming';
 export const INITIAL_FILTERS: CatalogFilters = {
   query: '',
   category: 'Todas',
+  condition: 'Todos',
   brand: 'Todas',
   minYear: 0,
   maxKm: 250000,
@@ -136,11 +137,12 @@ export function useVariantApp() {
         if (onlySold && v.status !== 'vendido') return false;
         if (filters.hideSold && v.status === 'vendido') return false;
         if (filters.category !== 'Todas' && v.category !== filters.category) return false;
+        if (filters.condition !== 'Todos' && v.condition !== filters.condition) return false;
         if (filters.brand !== 'Todas' && v.brand !== filters.brand) return false;
         if (filters.minYear > 0 && v.year < filters.minYear) return false;
         if (filters.maxKm < 250000 && v.km > filters.maxKm) return false;
         if (q) {
-          const hay = `${v.brand} ${v.model} ${v.version} ${v.year} ${v.category}`.toLowerCase();
+          const hay = `${v.brand} ${v.model} ${v.version} ${v.condition === '0km' ? '0 km 0km' : v.year} ${v.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -152,6 +154,7 @@ export function useVariantApp() {
     onlySold ||
     filters.query.trim() !== '' ||
     filters.category !== 'Todas' ||
+    filters.condition !== 'Todos' ||
     filters.brand !== 'Todas' ||
     filters.minYear > 0 ||
     filters.maxKm < 250000 ||

@@ -4,7 +4,9 @@ import {
   buildWhatsAppVehicleUrl,
   formatKm,
   formatVehiclePrice,
+  formatYear,
   getStatusLabel,
+  isZeroKm,
 } from '../utils/whatsapp';
 import {
   CheckSealIcon,
@@ -240,6 +242,7 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                 {vehicle.status === 'disponible' && <CheckSealIcon size={15} />}
                 {getStatusLabel(vehicle.status)}
               </span>
+              {isZeroKm(vehicle) && <span className="status-badge status-0km">0 KM</span>}
               <span className="tabular" style={{ color: 'var(--color-ink-secondary)', fontSize: '0.92rem' }}>
                 {vehicle.category} · {vehicle.location ?? config.address}, {config.city}
               </span>
@@ -377,14 +380,23 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
               )}
 
               <div className="detail-specs-grid">
-                <div className="detail-spec-box">
-                  <span className="detail-spec-label">Año modelo</span>
-                  <span className="detail-spec-val">{vehicle.year}</span>
-                </div>
-                <div className="detail-spec-box">
-                  <span className="detail-spec-label">Kilometraje</span>
-                  <span className="detail-spec-val">{formatKm(vehicle.km)}</span>
-                </div>
+                {isZeroKm(vehicle) ? (
+                  <div className="detail-spec-box">
+                    <span className="detail-spec-label">Condición</span>
+                    <span className="detail-spec-val">0 KM</span>
+                  </div>
+                ) : (
+                  <>
+                    <div className="detail-spec-box">
+                      <span className="detail-spec-label">Año modelo</span>
+                      <span className="detail-spec-val">{vehicle.year}</span>
+                    </div>
+                    <div className="detail-spec-box">
+                      <span className="detail-spec-label">Kilometraje</span>
+                      <span className="detail-spec-val">{formatKm(vehicle.km)}</span>
+                    </div>
+                  </>
+                )}
                 <div className="detail-spec-box">
                   <span className="detail-spec-label">Transmisión</span>
                   <span className="detail-spec-val">{vehicle.transmission}</span>
@@ -415,16 +427,30 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                   Unidad ya vendida
                 </span>
               ) : (
-                <a
-                  href={buildWhatsAppVehicleUrl(vehicle, config)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                  style={{ width: '100%' }}
-                >
-                  <WhatsAppIcon size={20} />
-                  Consultar por {vehicle.brand} {vehicle.model} en WhatsApp
-                </a>
+                <div className="detail-sellers" role="group" aria-labelledby={`${titleId}-sellers`}>
+                  <p id={`${titleId}-sellers`} className="detail-sellers-title">
+                    Consultá por WhatsApp con el vendedor que prefieras
+                  </p>
+                  <ul>
+                    {config.sellers.map((seller) => (
+                      <li key={seller.id}>
+                        <a
+                          href={buildWhatsAppVehicleUrl(vehicle, config, seller)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="detail-seller"
+                          aria-label={`Consultar por ${vehicle.brand} ${vehicle.model} con ${seller.name} por WhatsApp (${seller.display})`}
+                        >
+                          <WhatsAppIcon size={20} />
+                          <span>
+                            <strong>{seller.name}</strong>
+                            <small className="tabular">{seller.display}</small>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
           </div>
@@ -455,7 +481,7 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
                     letterSpacing: '0.03em',
                   }}
                 >
-                  {vehicle.brand} {vehicle.model} ({vehicle.year})
+                  {vehicle.brand} {vehicle.model} ({formatYear(vehicle)})
                 </strong>
                 <span className="tabular" style={{ color: 'var(--color-ink-secondary)', fontSize: '0.9rem' }}>
                   Foto {activeIndex + 1} de {vehicle.images.length}

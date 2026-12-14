@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DealershipConfig, Vehicle, VehicleStatus } from '../types/vehicle';
-import { formatKm, formatVehiclePrice } from '../utils/whatsapp';
+import { formatVehiclePrice, formatYearKm } from '../utils/whatsapp';
 import { AdminVehicleDialog } from './AdminVehicleDialog';
 import {
   ArrowDownIcon,
@@ -153,7 +153,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         color: 'var(--color-ink-secondary)',
                       }}
                     >
-                      Año {vehicle.year} · {formatKm(vehicle.km)} · {formatVehiclePrice(vehicle)}
+                      {formatYearKm(vehicle)} · {formatVehiclePrice(vehicle)}
                     </p>
                   </div>
 
@@ -259,7 +259,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             {veh.brand} {veh.model}
                           </strong>
                           <span className="tabular" style={{ fontSize: '0.82rem', color: 'var(--color-ink-secondary)' }}>
-                            {veh.year} · {formatKm(veh.km)}
+                            {formatYearKm(veh)}
                           </span>
                         </div>
                       </div>
@@ -292,7 +292,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="admin-panel-box">
               <h2 className="admin-box-title">WhatsApp de recepción</h2>
               <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-secondary)', marginBottom: '0.85rem' }}>
-                Configurado con la línea oficial de {config.businessName} ({config.whatsappDisplayPrimary}). Podés actualizar el WhatsApp receptor de consultas:
+                Los botones generales (barra, financiación, locales) van al WhatsApp de {config.sellers[0]?.name ?? config.businessName} ({config.whatsappDisplayPrimary}). La ficha de cada unidad muestra a los {config.sellers.length} vendedores. Podés cambiar el WhatsApp de las consultas generales:
               </p>
               <form onSubmit={handlePhoneSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                 <label htmlFor="admin-wa-phone" className="field-label">

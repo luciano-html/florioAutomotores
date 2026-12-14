@@ -1,4 +1,4 @@
-import { DealershipConfig, Vehicle, VehicleCategory } from '../../types/vehicle';
+import { DealershipConfig, Vehicle, VehicleCategory, VehicleCondition } from '../../types/vehicle';
 import { buildWhatsAppGeneralUrl } from '../../utils/whatsapp';
 
 export type NavSectionId = 'catalogo' | 'marcas' | 'financiacion' | 'sucursales' | 'contacto';
@@ -18,6 +18,7 @@ export interface NavLinkItem {
 
 export type NavAction =
   | { type: 'category'; category: 'Todas' | VehicleCategory }
+  | { type: 'condition'; condition: VehicleCondition }
   | { type: 'brand'; brand: string }
   | { type: 'sold' }
   | { type: 'scroll'; target: string };
@@ -44,6 +45,8 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
   vehicles.forEach((v) => brandCount.set(v.brand, (brandCount.get(v.brand) ?? 0) + 1));
   const brands = Array.from(brandCount.entries()).sort((a, b) => a[0].localeCompare(b[0], 'es'));
 
+  const zeroKm = vehicles.filter((v) => v.condition === '0km').length;
+  const countLabel = (n: number) => `${n} ${n === 1 ? 'unidad' : 'unidades'}`;
   const wa = (text: string) => buildWhatsAppGeneralUrl(config, text);
   const hi = `Hola ${config.businessName}!`;
 
@@ -52,12 +55,12 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
       id: 'catalogo',
       label: 'Catálogo',
       links: [
+        { id: '0km', label: '0 KM', meta: countLabel(zeroKm), action: { type: 'condition', condition: '0km' } },
+        { id: 'usados', label: 'Usados', meta: countLabel(vehicles.length - zeroKm), action: { type: 'condition', condition: 'usado' } },
         { id: 'autos', label: 'Autos', action: { type: 'category', category: 'Auto' } },
         { id: 'suv', label: 'SUV', action: { type: 'category', category: 'SUV' } },
         { id: 'pickups', label: 'Pick-ups', action: { type: 'category', category: 'Pick-up' } },
-        { id: 'utilitarios', label: 'Utilitarios', action: { type: 'category', category: 'Utilitario' } },
         { id: 'todo', label: 'Ver todo', action: { type: 'category', category: 'Todas' } },
-        { id: 'vendidos', label: 'Vendidos recientes', action: { type: 'sold' } },
       ],
     },
     {
@@ -75,9 +78,9 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
       label: 'Financiación y Canje',
       links: [
         {
-          id: 'entrega',
-          label: 'Entrega del 50% y el resto en cuotas',
-          href: wa(`${hi} Quería consultar por la entrega del 50% y el resto en cuotas.`),
+          id: 'financiacion',
+          label: 'Financiación disponible',
+          href: wa(`${hi} Quería consultar por la financiación.`),
           external: true,
         },
         {
@@ -114,12 +117,13 @@ export function buildNavSections(vehicles: Vehicle[], config: DealershipConfig):
       id: 'contacto',
       label: 'Contacto',
       links: [
-        {
-          id: 'whatsapp',
-          label: `WhatsApp ${config.whatsappDisplayPrimary}`,
-          href: wa(`${hi} Quería hacer una consulta.`),
+        ...config.sellers.map((s) => ({
+          id: `wa-${s.id}`,
+          label: s.name,
+          meta: `WhatsApp ${s.display}`,
+          href: buildWhatsAppGeneralUrl(config, `Hola ${s.name.split(' ')[0]}! Quería hacer una consulta.`, s.phone),
           external: true,
-        },
+        })),
         { id: 'instagram', label: config.instagramHandle, href: config.instagramUrl, external: true },
       ],
     },

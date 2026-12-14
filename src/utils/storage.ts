@@ -1,8 +1,8 @@
 import { DEFAULT_CONFIG, INITIAL_VEHICLES } from '../data/initialVehicles';
 import { DealershipConfig, Vehicle } from '../types/vehicle';
 
-const VEHICLES_KEY = 'palazzo_vehicles_v1';
-const CONFIG_KEY = 'palazzo_config_v1';
+const VEHICLES_KEY = 'florio_vehicles_v1';
+const CONFIG_KEY = 'florio_config_v1';
 
 export function loadVehicles(): Vehicle[] {
   if (typeof window === 'undefined') return INITIAL_VEHICLES;
@@ -14,7 +14,8 @@ export function loadVehicles(): Vehicle[] {
       window.localStorage.removeItem(VEHICLES_KEY);
       return INITIAL_VEHICLES;
     }
-    return parsed;
+    // Unidades guardadas antes de que existiera "condition" se toman como usadas.
+    return parsed.map((v) => ({ ...v, condition: v.condition ?? 'usado' }));
   } catch {
     return INITIAL_VEHICLES;
   }
@@ -39,7 +40,7 @@ export function loadConfig(): DealershipConfig {
       window.localStorage.removeItem(CONFIG_KEY);
       return DEFAULT_CONFIG;
     }
-    return { ...DEFAULT_CONFIG, ...parsed };
+    return { ...DEFAULT_CONFIG, ...parsed, sellers: parsed.sellers?.length ? parsed.sellers : DEFAULT_CONFIG.sellers };
   } catch {
     return DEFAULT_CONFIG;
   }

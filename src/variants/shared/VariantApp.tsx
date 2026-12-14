@@ -13,8 +13,8 @@ import {
 } from '../../components/Icons';
 import { ShowroomMap } from '../../components/ShowroomMap';
 import { VehicleModal } from '../../components/VehicleModal';
-import { VehicleCategory } from '../../types/vehicle';
-import { buildWhatsAppGeneralUrl, formatKm } from '../../utils/whatsapp';
+import { VehicleCategory, VehicleCondition } from '../../types/vehicle';
+import { buildWhatsAppGeneralUrl, formatKm, isZeroKm } from '../../utils/whatsapp';
 import { getHeroFraming } from './heroFraming';
 import { NAV_ORDER, NavAction, NavSectionId, buildNavSections } from './navContent';
 import { SideNav } from './SideNav';
@@ -89,6 +89,8 @@ export function VariantApp({ variant }: { variant: VariantId }) {
     app.resetFilters();
     if (action.type === 'category') {
       app.setFilters((f) => ({ ...f, category: action.category as 'Todas' | VehicleCategory }));
+    } else if (action.type === 'condition') {
+      app.setFilters((f) => ({ ...f, condition: action.condition }));
     } else if (action.type === 'brand') {
       app.setFilters((f) => ({ ...f, brand: action.brand }));
     } else if (action.type === 'sold') {
@@ -249,11 +251,17 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                               <span className="vx-slide-model">{slide.model}</span>
                             </Title>
                             <p className="vx-slide-sub tabular">
-                              {slide.version} · {slide.year} · {formatKm(slide.km)}
+                              {slide.version} · {isZeroKm(slide) ? '0 KM' : `${slide.year} · ${formatKm(slide.km)}`}
                             </p>
                             <ul className="vx-chips tabular" aria-label="Datos de la unidad">
-                              <li>Año {slide.year}</li>
-                              <li>{formatKm(slide.km)}</li>
+                              {isZeroKm(slide) ? (
+                                <li className="vx-chip-0km">0 KM · Entrega inmediata</li>
+                              ) : (
+                                <>
+                                  <li>Año {slide.year}</li>
+                                  <li>{formatKm(slide.km)}</li>
+                                </>
+                              )}
                               <li>{slide.transmission}</li>
                               <li>{slide.fuel}</li>
                             </ul>
@@ -383,9 +391,33 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                       </div>
 
                       <fieldset className="vx-field vx-cats">
+                        <legend>0 KM o usado</legend>
+                        <div>
+                          {(
+                            [
+                              ['Todos', 'Todos'],
+                              ['0km', '0 KM'],
+                              ['usado', 'Usados'],
+                            ] as const
+                          ).map(([value, text]) => (
+                            <label key={value} className="vx-cat">
+                              <input
+                                type="radio"
+                                name="vx-condition"
+                                className="visually-hidden"
+                                checked={app.filters.condition === value}
+                                onChange={() => app.setFilters((p) => ({ ...p, condition: value as 'Todos' | VehicleCondition }))}
+                              />
+                              <span>{text}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+
+                      <fieldset className="vx-field vx-cats">
                         <legend>Categoría</legend>
                         <div>
-                          {(['Todas', 'Auto', 'SUV', 'Pick-up', 'Utilitario'] as const).map((cat) => (
+                          {(['Todas', 'Auto', 'SUV', 'Pick-up'] as const).map((cat) => (
                             <label key={cat} className="vx-cat">
                               <input
                                 type="radio"
