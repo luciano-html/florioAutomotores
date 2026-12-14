@@ -67,7 +67,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   };
 
   return (
-    <section className="admin-section" aria-label="Panel de Gestión Pablo Palazzo Automotores">
+    <section className="admin-section" aria-label={`Panel de gestión ${config.businessName}`}>
       <div className="container">
         <div className="admin-header-bar">
           <div>

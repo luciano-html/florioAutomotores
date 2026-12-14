@@ -23,7 +23,7 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
   useEffect(() => {
     if (!mapElRef.current || mapInstanceRef.current) return;
 
-    // Coordenadas verificadas en OSM Nominatim (Balcarce 1656 y Hernandarias 2144, Santo Tomé)
+    // Francia 2025: verificada en OSM Nominatim. Monseñor Zaspe 3556: aproximada (a confirmar con el cliente).
     const map = L.map(mapElRef.current, {
       center: config.branches[0]?.coords ?? [-31.676, -60.763],
       zoom: 15,
@@ -37,7 +37,7 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
 
     const markers = config.branches.map((branch, idx) => {
       const pin = L.divIcon({
-        className: 'palazzo-map-pin',
+        className: 'florio-map-pin',
         html: `<div style="width:42px;height:42px;border-radius:50%;background:#1f3c78;border:3px solid #c41a1e;display:grid;place-items:center;box-shadow:0 8px 20px rgba(7, 13, 26, 0.65);color:#ffffff;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:800;font-size:16px;">${idx + 1}</div>`,
         iconSize: [42, 42],
         iconAnchor: [21, 21],
@@ -48,7 +48,7 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
           `<div style="font-family:'Montserrat',sans-serif;padding:2px 4px;">
             <strong style="font-size:14px;text-transform:uppercase;">${branch.name}</strong><br/>
             <span style="font-size:12px;color:#3d5fa3;">${branch.address}, ${config.city}</span><br/>
-            <span style="font-size:12px;color:#a51418;font-weight:700;">WhatsApp: ${config.whatsappDisplayPrimary}</span>
+            <span style="font-size:12px;color:#1f7a35;font-weight:700;">WhatsApp: ${config.whatsappDisplayPrimary}</span>
           </div>`
         );
     });
@@ -79,7 +79,7 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
     <section id="sucursal" className="location-section">
       <div className="container">
         <div className="section-head">
-          <h2 className="section-title">Nuestros locales en Santo Tomé</h2>
+          <h2 className="section-title">Nuestros locales en {config.city}</h2>
           <p className="section-meta">{config.experienceNote}</p>
         </div>
 
@@ -119,10 +119,10 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
                 <CheckSealIcon size={22} />
                 <div>
                   <h3 style={{ fontSize: '1.35rem', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
-                    Usados, Canje y Financiación
+                    0 KM, Usados, Canje y Financiación
                   </h3>
                   <p style={{ color: 'var(--color-ink-secondary)', margin: 0 }}>
-                    {config.servicesSummary}. Escribinos por WhatsApp y te respondemos con fotos y precio:
+                    {config.servicesSummary}. Escribile por WhatsApp al vendedor que prefieras:
                   </p>
                 </div>
               </div>
@@ -130,19 +130,23 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.6rem' }}>
-                <a
-                  href={buildWhatsAppGeneralUrl(
-                    config,
-                    `Hola ${config.businessName}! Quería coordinar una visita a uno de sus locales en Santo Tomé.`,
-                    config.whatsappNumber
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  <WhatsAppIcon size={18} />
-                  {config.whatsappDisplayPrimary}
-                </a>
+                {config.sellers.map((seller) => (
+                  <a
+                    key={seller.id}
+                    href={buildWhatsAppGeneralUrl(
+                      config,
+                      `Hola ${seller.name.split(' ')[0]}! Quería coordinar una visita a uno de los locales de ${config.businessName}.`,
+                      seller.phone
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary btn-wa"
+                    aria-label={`WhatsApp de ${seller.name}, ${seller.display}`}
+                  >
+                    <WhatsAppIcon size={18} />
+                    {seller.name.split(' ')[0]} · {seller.display}
+                  </a>
+                ))}
                 {config.landlinePhone && (
                   <a href={`tel:${config.landlinePhone}`} className="btn-secondary">
                     <PhoneIcon size={18} />

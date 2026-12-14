@@ -32,7 +32,7 @@ export interface Vehicle {
   description: string;
   highlights: string[];
   images: string[];
-  /** Sucursal donde está la unidad (ej. 'Hernandarias 2144') */
+  /** Sucursal donde está la unidad (ej. 'Francia 2025') */
   location?: string;
   instagramPostUrl?: string;
   createdAt: string;

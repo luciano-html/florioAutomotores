@@ -1262,7 +1262,7 @@ dialog::backdrop {
   filter: grayscale(0.75);
 }
 
-/* Top diagonal status banner (chips estilo flyer de @automotores.pablopalazzo) */
+/* Banda diagonal de estado sobre la foto */
 .card-top-ribbon {
   position: absolute;
   top: 0;
@@ -2268,4 +2268,12 @@ dialog.lightbox-dialog[open] {
 .detail-seller small {
   font-size: 0.85rem;
   opacity: 0.92;
+}
+
+.btn-primary.btn-wa {
+  background-color: var(--color-wa);
+  color: #ffffff;
+}
+.btn-primary.btn-wa:hover {
+  background-color: var(--color-wa-hover);
 }

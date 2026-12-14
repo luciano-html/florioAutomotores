@@ -133,8 +133,8 @@ export function VariantApp({ variant }: { variant: VariantId }) {
           >
             <FlorioEmblem size={34} />
             <span className="vx-logo-text">
-              <strong>PABLO PALAZZO</strong>
-              <small>Automotores · Santo Tomé</small>
+              <strong>FLORIO</strong>
+              <small>Automotores · Santa Fe</small>
             </span>
           </a>
 
@@ -381,7 +381,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                             type="search"
                             value={app.filters.query}
                             onChange={(e) => app.setFilters((p) => ({ ...p, query: e.target.value }))}
-                            placeholder="Hilux, Amarok, Ranger, Berlingo…"
+                            placeholder="Haval, Ranger, Corolla, 0 KM…"
                             autoCorrect="off"
                             autoCapitalize="none"
                             spellCheck={false}
@@ -527,16 +527,16 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                 <div className="vx-wrap vx-finance-inner">
                   <div className="vx-finance-lead">
                     <p className="vx-finance-figure tabular" aria-hidden="true">
-                      50%
+                      0 KM
                     </p>
                     <div>
-                      <h2 id="vx-finance-title">Entrega del 50% y el resto en cuotas</h2>
-                      <p>Financiación y canje en los dos locales de Santo Tomé.</p>
+                      <h2 id="vx-finance-title">0 KM y usados, con financiación disponible</h2>
+                      <p>Entrega inmediata en 0 KM y tu usado como parte de pago, en {config.branches.map((b) => b.address).join(' y ')}.</p>
                       <a
                         className="vx-btn vx-btn-wa vx-finance-cta"
                         href={buildWhatsAppGeneralUrl(
                           config,
-                          `Hola ${config.businessName}! Quería consultar por la entrega del 50% y el resto en cuotas.`
+                          `Hola ${config.businessName}! Quería consultar por la financiación.`
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -593,7 +593,9 @@ export function VariantApp({ variant }: { variant: VariantId }) {
                 <span>
                   {config.branches.map((b) => b.address).join(' · ')}, {config.city}
                 </span>
-                <span className="tabular">WhatsApp: {config.whatsappDisplayPrimary}</span>
+                <span className="tabular">
+                  WhatsApp: {config.sellers.map((s) => `${s.name.split(' ')[0]} ${s.display}`).join(' · ')}
+                </span>
               </div>
             </div>
             <div className="vx-footer-links">

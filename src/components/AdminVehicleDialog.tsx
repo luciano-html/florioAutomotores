@@ -247,7 +247,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
         form.description.trim() ||
         `${brand} ${model} año ${yearNum} con ${kmNum.toLocaleString(
           'es-AR'
-        )} km reales, disponible en Pablo Palazzo Automotores, Santo Tomé.`,
+        )} km reales, disponible en Florio Automotores, Santa Fe.`,
       highlights:
         highlights.length > 0 ? highlights : ['Documentación lista para transferir'],
       images: form.images,
@@ -399,7 +399,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
                   setForm({ ...form, model: e.target.value });
                 }}
                 required
-                placeholder="Ej. Amarok Trendline / Cruze Premier"
+                placeholder="Ej. Ranger Limited / Corolla GR-S"
               />
             </div>
 
