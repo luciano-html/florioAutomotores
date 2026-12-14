@@ -3,7 +3,7 @@ import { DealershipConfig, Vehicle } from '../types/vehicle';
 /**
  * Datos reales de @florioautomotores (relevados el 14/12/2026, ver docs-clonado/CATALOGO-florio.md).
  * Solo lo que dice cada caption: si algo no figura, no se inventa. Ningún post publica precio.
- * Fotos: las del carrusel de cada post, en public/vehicles/ (ver docs-clonado/LECCIONES-palazzo.md, lección 1).
+ * Fotos: las del carrusel de cada post, en public/vehicles/ (ver la lección 1 de las lecciones del clonado en docs-clonado/).
  * Colores: sacados de las fotos.
  */
 

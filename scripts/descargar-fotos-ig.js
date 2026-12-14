@@ -1,7 +1,7 @@
 /*
  * Descarga las fotos de los posts de @florioautomotores que usa el catálogo.
  * Plan B manual: el agente las baja solo con Claude in Chrome + docs-clonado/receptor-fotos.py
- * (ver docs-clonado/LECCIONES-palazzo.md, lección 1). En Florio la slide 1 ya es foto limpia.
+ * (ver la lección 1 de las lecciones del clonado en docs-clonado/). En Florio la slide 1 ya es foto limpia.
  * MANIFEST: los 8 disponibles de docs-clonado/CATALOGO-florio.md.
  *
  * Cómo usarlo:

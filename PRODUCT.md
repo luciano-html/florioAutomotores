@@ -8,48 +8,51 @@ web
 
 ## Stack
 
-delegated: Vite + React + TypeScript (heredado del ejemplar palamediAutomotores, rutas relativas y deploy automático en GitHub Pages).
+delegated: Vite + React + TypeScript, build multipágina (portada + v2/v3/v4 + ventajas), rutas relativas, demo publicable en Vercel.
 
 ## Users
 
-1. **Compradores de autos usados en Santo Tomé y Gran Santa Fe:** Llegan desde Instagram `@automotores.pablopalazzo` (hoy tocan `wa.me/5493424216936` en la bio) o buscando la agencia en Google. Quieren ver rápido el stock real sin comentar *"Precio?"* en cada post (es el comentario más repetido en el perfil), filtrar por categoría (`Auto`, `SUV`, `Pick-up`, `Utilitario`), marca, año o kilometraje, recorrer las fotos reales y abrir WhatsApp con la unidad exacta ya escrita.
-2. **Equipo comercial de Pablo Palazzo Automotores:** Dos locales (Balcarce 1656 y Hernandarias 2144), rotación semanal de unidades y posteos tipo flyer en Instagram. Necesitan cargar ingresos desde el celular, cambiar estados (`Disponible`, `Reservado`, `Vendido`) en un toque y elegir qué unidades van destacadas en portada.
+1. **Compradores de 0 KM y usados en Santa Fe capital:** Llegan desde Instagram `@florioautomotores` (hoy tocan uno de los tres `wa.link` de la bio) o buscando la agencia en Google. Quieren ver rápido el stock real, separar 0 KM de usados, filtrar por categoría (`Auto`, `SUV`, `Pick-up`), marca, año o km, recorrer las fotos reales y escribirle por WhatsApp al vendedor que prefieran con la unidad ya escrita.
+2. **Equipo comercial de Florio Automotores:** Tres vendedores con WhatsApp propio (Agustín Florio, Nicolás Mendizabal y Felipe Florio) y dos locales (Francia 2025 y Monseñor Zaspe 3556). Necesitan cargar ingresos desde el celular, cambiar estados (`Disponible`, `Reservado`, `Vendido`) en un toque y elegir qué unidades van destacadas.
 
 ## Product Purpose
 
-Convertir el link de WhatsApp de la bio en un catálogo web propio, rápido y filtrable que muestre el stock real de los dos locales de Santo Tomé y derive consultas calificadas al WhatsApp **342 421-6936**, con un panel de gestión mobile-first.
+Convertir los tres links de WhatsApp de la bio en un catálogo web propio, rápido y filtrable que muestre el stock real (0 KM y usados) de los dos locales de Santa Fe y derive consultas calificadas a cualquiera de los tres vendedores, con un panel de gestión mobile-first.
 
 ## Positioning
 
-En vez de un link directo a WhatsApp, donde el cliente pregunta qué hay y el vendedor responde fotos y precios uno por uno, el catálogo muestra el inventario real (usados seleccionados, canjes, financiación con entrega del 50% y consignaciones) y abre conversaciones de WhatsApp con la unidad elegida.
+En vez de preguntar "¿qué tienen?" por WhatsApp y recibir fotos una por una, el comprador ve el inventario real (0 KM con entrega inmediata, usados, financiación, toma de usados y consignaciones) y abre la conversación con la unidad elegida y el vendedor que quiere.
 
 ## Operating Context
 
-- **Escena comercial real:** Concesionaria de usados con dos locales en Santo Tomé, Santa Fe (Balcarce 1656 y Hernandarias 2144), ~4.900 seguidores en Instagram, posteos con flyer azul navy + naranja y fotos limpias en el carrusel.
-- **Horarios:** Lunes a viernes 09:00–13:00 y 17:00–20:00 · Sábados 09:00–13:00 · Domingos cerrado.
-- **Modo demo comercial:** Es una demo para mostrarle al cliente. El Panel de Gestión (`#admin`) queda accesible sin login, con persistencia local (`palazzo_vehicles_v1`). El pase a producción está en `PRODUCCION.md`.
+- **Escena comercial real:** Concesionaria de 0 KM y usados en Santa Fe capital, ~3.300 seguidores y 440 publicaciones en Instagram, posts con fotos limpias en la calle o en el salón (sin flyer). Logo "FA" con F roja y A verde sobre blanco y marco azul.
+- **Locales:** Francia 2025 (coordenada verificada) y Monseñor Zaspe 3556 (coordenada aproximada, a confirmar).
+- **Horarios:** a confirmar con el cliente.
+- **Modo demo comercial:** el panel `#admin` queda accesible sin login, con persistencia local (`florio_vehicles_v1`). El pase a producción está en `PRODUCCION.md`.
 
 ## Capabilities and Constraints
 
-- **Catálogo público mobile-first:** vidriera de destacados + grilla `Destacados de la semana` + `Catálogo completo` con buscador, filtros (categoría, marca, año mínimo, km máximo) y `Ocultar vendidos`. Fichas en modal con carrusel de fotos y CTA a WhatsApp.
-- **Locales:** mapa con 2 pines (Balcarce 1656 y Hernandarias 2144), horarios reales, WhatsApp e Instagram. Sin teléfono fijo publicado.
-- **Panel de Gestión (`#admin`):** alta y edición con compresión de fotos, estado en 1 clic, orden de destacados y WhatsApp receptor configurable.
-- **Restricciones de veracidad:** usar solo fotos reales de `@automotores.pablopalazzo`, y solo las fotos limpias del carrusel (nunca el flyer con texto ni imágenes generadas). Respetar los datos de cada publicación y dejar `"Consultar"` cuando el post no publica precio.
+- **Catálogo público mobile-first:** hero de destacados + catálogo con buscador y filtros (0 KM / usados, categoría, marca, año mínimo, km máximo). Ficha en modal con carrusel y los tres vendedores para elegir.
+- **0 KM:** badge "0 KM" en lugar del año y el kilometraje.
+- **Locales:** mapa con 2 pines, horarios, los tres WhatsApp e Instagram. Sin teléfono fijo publicado.
+- **Panel de gestión (`#admin`):** alta y edición con compresión de fotos (exige al menos una foto real), condición 0 KM o usado, estado en 1 clic, orden de destacados y WhatsApp de las consultas generales.
+- **Restricciones de veracidad:** solo fotos reales de `@florioautomotores`, nunca imágenes generadas. Respetar los datos de cada caption y dejar `"Consultar"` cuando el post no publica precio (hoy, ninguno lo publica).
 
 ## Brand Commitments
 
-- **Nombre:** **Pablo Palazzo Automotores** (`@automotores.pablopalazzo`).
-- **Propuesta:** *"Autos usados · Canjes · Financiación · Consignaciones"*, con entrega del 50% y el resto en cuotas, y tu usado como parte de pago.
-- **Identidad visual (sacada del logo y los flyers de Instagram):** azul navy profundo (`#151c62`, `#070b2e`), azul rey del logo (`#1c2680`), **naranja de acento (`#ec8a2c`)** como en las etiquetas de marca y los chips de los flyers, y blanco. Tipografía condensada, ExtraBold e itálica para títulos (aproximada con Barlow Condensed 800 Italic) y logo con líneas de velocidad.
+- **Nombre:** **Florio Automotores** (`@florioautomotores`).
+- **Propuesta:** *"0 KM · Usados · Consignaciones · Tomamos tu usado · Financiación"*, con entrega inmediata en 0 KM.
+- **Identidad visual (del logo y el cartel del local):** rojo Florio `#c41a1e`, verde Florio `#268a3e` (oscurecido a `#1f7a35` cuando lleva texto blanco), azul del marco `#1f3c78` (aproximado) y blanco. Monograma "FA" geométrico. Tipografía Montserrat para la marca.
 
 ## Evidence on Hand
 
-- Relevamiento de `https://www.instagram.com/automotores.pablopalazzo/` (bio, destacadas `Disponibles`, `Ventas '26`, `Ubicación`, `Horarios` y posts de noviembre y diciembre de 2026).
-- Coordenadas OSM Nominatim: Balcarce 1656 (`-31.6778855, -60.7606231`) y Hernandarias 2144 (`-31.6734080, -60.7655156`).
-- Fotos limpias por post: se bajan con `scripts/descargar-fotos-ig.js` a `public/vehicles/`.
+- Relevamiento de `https://www.instagram.com/florioautomotores/` del 14/12/2026: bio, 3 vendedores, 2 locales y captions de 8 unidades disponibles (`docs-clonado/BRIEF-florio.md`, `docs-clonado/CATALOGO-florio.md`).
+- Coordenadas OSM Nominatim: Francia 2025 (`-31.6507756, -60.7160154`); Monseñor Zaspe 3556 aproximada (`-31.6517, -60.7335`).
+- 48 fotos reales (6 por unidad) en `public/vehicles/`.
 
 ## Product Principles
 
-1. **Del perfil de Instagram al WhatsApp con contexto:** cada consulta llega con marca, modelo, año, km y local.
-2. **Que se reconozca la marca al toque:** el navy, el naranja y la itálica condensada de los flyers tienen que estar presentes desde el primer viewport.
-3. **Cero fricción operativa:** un ingreso nuevo o un cambio a `Vendido` se resuelve en segundos desde el celular.
+1. **Del perfil de Instagram al WhatsApp con contexto:** cada consulta llega con marca, modelo, año o "0 KM", km y local, al vendedor que eligió el comprador.
+2. **Que se reconozca la marca al toque:** el "FA" y sus tres colores, con roles fijos (rojo acción, verde WhatsApp, azul estructura).
+3. **Accesible aunque haya rojo y verde:** ningún estado depende solo del color.
+4. **Cero fricción operativa:** un ingreso o un cambio a `Vendido` se resuelve en segundos desde el celular.
