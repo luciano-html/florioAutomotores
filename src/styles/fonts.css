@@ -1,50 +1,7 @@
-/* Barlow + Barlow Condensed (SIL OFL 1.1), self-hosted, subset latin (cubre español). */
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-condensed-latin-700-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: italic;
-  font-weight: 800;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2");
-}
+/* Montserrat (SIL OFL 1.1), self-hosted con @fontsource, subset latin (cubre español).
+   Geométrica y bold, cercana al monograma "FA" de Florio. Marca, portada, ventajas y partes compartidas. */
+@import '@fontsource/montserrat/latin-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/montserrat/latin-700.css';
+@import '@fontsource/montserrat/latin-800.css';

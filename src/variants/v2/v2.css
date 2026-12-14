@@ -10,9 +10,10 @@ html[data-variant='v2'] {
   --vx-ink: #1b2236;
   --vx-ink-2: #5a6178;
   --vx-line: #dcdfea;
-  --vx-brand: #1c2680;
-  --vx-accent: #ec8a2c;
-  --vx-accent-ink: #0a0f3d;
+  --vx-brand: #1f3c78;
+  --vx-accent: #c41a1e;
+  --vx-accent-ink: #ffffff;
+  --vx-accent-text: #c41a1e;
   --vx-bar-bg: #ffffff;
   --vx-bar-ink: #1b2236;
   --vx-side-bg: #ffffff;
@@ -96,8 +97,13 @@ html[data-variant='v2'] {
 }
 .vx[data-variant='v2'] .vx-badge[data-status='disponible'] {
   background: #fff;
-  color: var(--vx-brand);
-  border-color: var(--vx-brand);
+  color: var(--vx-wa);
+  border-color: var(--vx-wa);
+}
+.vx[data-variant='v2'] .vx-badge[data-status='0km'] {
+  background: var(--vx-accent);
+  color: #fff;
+  border-color: var(--vx-accent);
 }
 .vx[data-variant='v2'] .vx-badge[data-status='reservado'] {
   background: #eab308;
@@ -113,7 +119,7 @@ html[data-variant='v2'] {
   color: #fff;
 }
 .vx[data-variant='v2'] .vx-btn-wa {
-  background: var(--vx-accent);
+  background: var(--vx-wa);
 }
 .vx[data-variant='v2'] .vx-cat input:checked + span {
   background: var(--vx-brand);
@@ -141,14 +147,14 @@ html[data-variant='v2'] {
 .vx[data-variant='v2'] .vx-map {
   --color-asphalt: #f3f4f8;
   --color-bay: #ffffff;
-  --color-steel: #e6e8f1;
+  --color-steel: #e6eaf1;
   --color-white: #1b2236;
   --color-ink-secondary: #3f465c;
   --color-ink-muted: #5a6178;
   --color-border: #dcdfea;
   --color-border-strong: #b9bfd2;
-  --color-accent-vivid: #1c2680;
-  --color-accent-text: #1c2680;
+  --color-accent-vivid: #1f3c78;
+  --color-accent-text: #1f3c78;
 }
 .vx[data-variant='v2'] .vx-finance-figure {
   color: var(--vx-brand);

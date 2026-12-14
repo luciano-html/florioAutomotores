@@ -5,7 +5,7 @@ import {
   ChevronRightIcon,
   InstagramIcon,
   MenuIcon,
-  PalazzoEmblem,
+  FlorioEmblem,
   PauseIcon,
   PlayIcon,
   SearchIcon,
@@ -131,7 +131,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
               }
             }}
           >
-            <PalazzoEmblem size={34} />
+            <FlorioEmblem size={34} />
             <span className="vx-logo-text">
               <strong>PABLO PALAZZO</strong>
               <small>Automotores · Santo Tomé</small>
@@ -587,7 +587,7 @@ export function VariantApp({ variant }: { variant: VariantId }) {
         <footer className="vx-footer">
           <div className="vx-wrap vx-footer-inner">
             <div className="vx-footer-brand">
-              <PalazzoEmblem size={38} />
+              <FlorioEmblem size={38} />
               <div>
                 <strong>{config.businessName}</strong>
                 <span>

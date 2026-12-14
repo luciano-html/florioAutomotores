@@ -5,49 +5,26 @@ interface IconProps {
   className?: string;
 }
 
-export const PalazzoEmblem: React.FC<{ size?: number; className?: string }> = ({
+/** Monograma "FA" de Florio: F roja y A verde sobre blanco, con marco azul. Geométrico, no calcado del logo. */
+export const FlorioEmblem: React.FC<{ size?: number; className?: string }> = ({
   size = 44,
   className,
 }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 160 160"
+    viewBox="0 0 100 100"
     fill="none"
     className={className}
     aria-hidden="true"
   >
-    <circle cx="80" cy="80" r="77" fill="#1c2680" />
-    <circle cx="80" cy="80" r="70" stroke="#ec8a2c" strokeWidth="2.5" strokeDasharray="96 344" strokeDashoffset="-196" />
-    {/* líneas de velocidad, como en el logo de Instagram */}
-    <path d="M22 66 H52" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
-    <path d="M30 80 H50" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
-    <path d="M38 94 H48" stroke="#ec8a2c" strokeWidth="5" strokeLinecap="round" />
-    <text
-      x="88"
-      y="101"
-      textAnchor="middle"
-      fill="#ffffff"
-      fontFamily="'Barlow Condensed', 'Arial Narrow', sans-serif"
-      fontStyle="italic"
-      fontWeight="800"
-      fontSize="60"
-      letterSpacing="-2"
-    >
-      PP
-    </text>
-    <text
-      x="80"
-      y="126"
-      textAnchor="middle"
-      fill="#cdd1f2"
-      fontFamily="'Barlow Condensed', 'Arial Narrow', sans-serif"
-      fontWeight="700"
-      fontSize="11"
-      letterSpacing="2.6"
-    >
-      AUTOMOTORES
-    </text>
+    <rect x="3" y="3" width="94" height="94" rx="2" fill="#ffffff" stroke="#1f3c78" strokeWidth="3" />
+    <path d="M14 22 H56 L52 34 H29 V44 H48 L44 55 H29 V78 H14 Z" fill="#c41a1e" />
+    <path
+      fillRule="evenodd"
+      d="M46 78 L66 22 H80 L92 78 H78 L75.5 68 H61.5 L59 78 Z M66 55 L71.5 36 L76.5 55 Z"
+      fill="#268a3e"
+    />
   </svg>
 );
 

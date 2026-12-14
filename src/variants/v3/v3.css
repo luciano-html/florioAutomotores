@@ -9,10 +9,10 @@ html[data-variant='v3'] {
   --vx-ink: #e9ebef;
   --vx-ink-2: #8b93a3;
   --vx-line: #2a2e36;
-  --vx-brand: #6b97ff;
-  --vx-brand-solid: #2b63f5;
-  --vx-accent: #ec8a2c;
-  --vx-accent-ink: #0a0f3d;
+  --vx-brand: #8fb0ee;
+  --vx-brand-solid: #2a52a0;
+  --vx-accent: #c41a1e;
+  --vx-accent-ink: #ffffff;
   --vx-bar-bg: rgba(20, 22, 26, 0.86);
   --vx-side-bg: #14161a;
   --vx-font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
@@ -64,7 +64,7 @@ html[data-variant='v3'] {
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.2em;
-  color: #a9c2ff;
+  color: #bcd0f5;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
   opacity: 1;
 }
@@ -169,7 +169,11 @@ html[data-variant='v3'] {
 .vx[data-variant='v3'] .vx-badge[data-status='disponible'] {
   background: rgba(20, 22, 26, 0.88);
   color: #fff;
-  border-left: 2px solid var(--vx-accent);
+  border-left: 2px solid #3fae5c;
+}
+.vx[data-variant='v3'] .vx-badge[data-status='0km'] {
+  background: var(--vx-accent);
+  color: #fff;
 }
 .vx[data-variant='v3'] .vx-cat input:checked + span {
   background: var(--vx-brand-solid);
@@ -181,7 +185,7 @@ html[data-variant='v3'] {
   border-radius: 0;
 }
 .vx[data-variant='v3'] .vx-btn-wa {
-  background: var(--vx-accent);
+  background: var(--vx-wa);
 }
 
 /* vista de lista / tabla (alternativa a las tarjetas) */
@@ -278,8 +282,8 @@ html[data-variant='v3'] {
   --color-steel: #232730;
   --color-border: #2a2e36;
   --color-border-strong: #3a404c;
-  --color-accent-vivid: #6b97ff;
-  --color-accent-text: #a9c2ff;
+  --color-accent-vivid: #8fb0ee;
+  --color-accent-text: #bcd0f5;
 }
 .vx[data-variant='v3'] .vx-finance-figure {
   font-family: var(--vx-font-num);

@@ -14,9 +14,9 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  background: #070b2e;
+  background: #0b152a;
   color: #fff;
-  font-family: 'Barlow', system-ui, sans-serif;
+  font-family: 'Montserrat', system-ui, sans-serif;
   line-height: 1.5;
 }
 main {
@@ -32,8 +32,8 @@ header {
 }
 h1 {
   margin: 0;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-style: italic;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-style: normal;
   font-weight: 800;
   font-size: clamp(2rem, 6vw, 3.4rem);
   line-height: 1;
@@ -42,7 +42,7 @@ h1 {
 header p {
   margin: 0;
   max-width: 46ch;
-  color: #cdd1f2;
+  color: #cdd9f2;
 }
 ul {
   display: grid;
@@ -75,8 +75,8 @@ ul {
   padding: 0 1.25rem;
   font-weight: 600;
   text-decoration: none;
-  background: #ec8a2c;
-  color: #0a0f3d;
+  background: #c41a1e;
+  color: #ffffff;
 }
 a:focus-visible {
   outline: 2px solid #fff;
@@ -86,7 +86,7 @@ a:focus-visible {
   background: #14161a;
   color: #e9ebef;
   font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
-  border-top: 4px solid #6b97ff;
+  border-top: 4px solid #8fb0ee;
 }
 .tech h2 {
   text-transform: uppercase;
@@ -98,14 +98,14 @@ a:focus-visible {
   border-radius: 6px;
 }
 .claridad h2 {
-  color: #1c2680;
+  color: #1f3c78;
   font-weight: 400;
 }
 .claridad a {
   border-radius: 4px;
 }
 .geometrico {
-  background: #11163a;
+  background: #111f3a;
   font-family: 'Chivo', system-ui, sans-serif;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
   padding-bottom: 2.25rem;
@@ -117,7 +117,7 @@ a:focus-visible {
 footer {
   margin-top: 2rem;
   text-align: center;
-  color: #a0a7d6;
+  color: #a0b2d6;
   font-size: 0.85rem;
 }
 footer a {

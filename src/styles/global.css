@@ -2,26 +2,29 @@
 @import './fonts.css';
 
 :root {
-  --color-asphalt: #070b2e;
-  --color-bay: #0d1345;
-  --color-steel: #151c62;
-  --color-steel-hover: #1c2680;
-  --color-border: #25307a;
-  --color-border-strong: #3d4aa3;
-  --color-accent: #ec8a2c;
-  --color-accent-hover: #d57618;
-  --color-accent-vivid: #f59a3c;
-  --color-accent-text: #ffb468;
+  --color-asphalt: #0b152a;
+  --color-bay: #102142;
+  --color-steel: #18305f;
+  --color-steel-hover: #1f3c78;
+  --color-border: #25417a;
+  --color-border-strong: #3d5fa3;
+  --color-accent: #c41a1e;
+  --color-accent-hover: #a51418;
+  --color-accent-vivid: #e0302f;
+  --color-accent-text: #ff8a8a;
   --color-white: #ffffff;
-  --color-on-accent: #0a0f3d;
-  --color-ink-secondary: #cdd1f2;
-  --color-ink-muted: #a0a7d6;
+  /* Verde Florio oscurecido para AA con texto blanco: WhatsApp y "Disponible" */
+  --color-wa: #1f7a35;
+  --color-wa-hover: #19672c;
+  --color-on-accent: #ffffff;
+  --color-ink-secondary: #cdd9f2;
+  --color-ink-muted: #a0b2d6;
   --color-amber: #eab308;
   --color-amber-ink: #120d02;
-  --color-sold-surface: #10164c;
+  --color-sold-surface: #12254a;
 
-  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
-  --font-body: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
 
   --radius-sharp: 0px;
   --radius-chamfer: 2px;
@@ -101,7 +104,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.015em;
   line-height: 0.98;
   margin-block-start: 0;
@@ -218,7 +221,7 @@ input[type='file']::file-selector-button:hover {
   border-color: var(--color-accent);
 }
 
-@supports not (accent-color: #d77300) {
+@supports not (accent-color: #a51418) {
   input[type='checkbox'].fallback-check {
     appearance: none;
     width: 1.2rem;
@@ -260,7 +263,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(2, 2, 31, 0.84);
+  background-color: rgba(7, 13, 26, 0.84);
   backdrop-filter: blur(5px);
 }
 
@@ -297,7 +300,7 @@ dialog::backdrop {
   }
 
   dialog[open]::backdrop {
-    background-color: rgba(2, 2, 31, 0);
+    background-color: rgba(7, 13, 26, 0);
     backdrop-filter: blur(0px);
   }
 }
@@ -319,7 +322,7 @@ dialog::backdrop {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(4, 4, 38, 0.94);
+  background-color: rgba(8, 17, 34, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -370,7 +373,7 @@ dialog::backdrop {
   gap: 0.34rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(0.96rem, 4.1vw, 1.2rem);
   letter-spacing: 0.025em;
   line-height: 1.05;
@@ -495,7 +498,7 @@ dialog::backdrop {
   padding: 0.4rem 0.65rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 0.9rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -580,7 +583,7 @@ dialog::backdrop {
   border-radius: var(--radius-chamfer);
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.12rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -592,7 +595,7 @@ dialog::backdrop {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(239, 137, 40, 0.34);
+  box-shadow: 0 10px 24px rgba(196, 26, 30, 0.34);
 }
 
 .btn-primary:active {
@@ -679,7 +682,7 @@ dialog::backdrop {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.25rem;
-  background: linear-gradient(125deg, #0a0d34 0%, #101540 100%);
+  background: linear-gradient(125deg, #0c1932 0%, #102040 100%);
 }
 
 @media (min-width: 960px) {
@@ -752,7 +755,7 @@ dialog::backdrop {
 .vidriera-media {
   position: relative;
   min-height: 250px;
-  background-color: #050528;
+  background-color: #091224;
   overflow: hidden;
   border-top: 2px solid var(--color-accent-vivid);
 }
@@ -799,13 +802,13 @@ dialog::backdrop {
   right: 1rem;
   z-index: 4;
   padding: 0.5rem 1rem;
-  background-color: rgba(4, 4, 38, 0.92);
+  background-color: rgba(8, 17, 34, 0.92);
   border: 1px solid var(--color-accent);
   color: var(--color-white);
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.2rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -827,7 +830,7 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 0.6rem 1rem;
   padding: 0.55rem 1.25rem;
-  background-color: #06072b;
+  background-color: #0a1427;
   border-top: 1px solid var(--color-border);
   user-select: none;
   -webkit-user-select: none;
@@ -934,14 +937,14 @@ dialog::backdrop {
   margin-block: 1.35rem 0.25rem;
   padding-block: 2.25rem 2.5rem;
   background:
-    radial-gradient(ellipse 85% 58% at 50% 0%, rgba(28, 38, 128, 0.55) 0%, rgba(28, 38, 128, 0) 72%),
-    linear-gradient(180deg, #141a47 0%, #0e133d 56%, #0a0d34 100%);
+    radial-gradient(ellipse 85% 58% at 50% 0%, rgba(31, 60, 120, 0.55) 0%, rgba(31, 60, 120, 0) 72%),
+    linear-gradient(180deg, #142547 0%, #0f1e3c 56%, #0c1932 100%);
   border-top: 2px solid var(--color-accent-vivid);
   border-bottom: 1px solid var(--color-border-strong);
 }
 
 .destacados-section .section-head {
-  border-bottom-color: rgba(239, 137, 40, 0.36);
+  border-bottom-color: rgba(196, 26, 30, 0.36);
 }
 
 .destacados-title {
@@ -951,7 +954,7 @@ dialog::backdrop {
 }
 
 .destacados-section .vehicle-card {
-  background-color: #07082e;
+  background-color: #0b152a;
   border-color: var(--color-border-strong);
   box-shadow: 0 12px 28px rgba(0, 0, 1, 0.44);
 }
@@ -959,8 +962,8 @@ dialog::backdrop {
 /* Search & Filter Bar — Collapsed to Search Box until Clicked */
 .filter-deck {
   margin-block: 0 1.4rem;
-  background-color: rgba(14, 18, 59, 0.58);
-  border: 1px solid rgba(56, 67, 131, 0.52);
+  background-color: rgba(15, 29, 58, 0.58);
+  border: 1px solid rgba(56, 81, 131, 0.52);
   border-radius: var(--radius-chamfer);
   padding: 0.72rem 0.95rem;
 }
@@ -1031,7 +1034,7 @@ dialog::backdrop {
   min-height: 38px;
   padding: 0.4rem 0.72rem;
   font-size: 0.9rem;
-  background-color: rgba(7, 8, 46, 0.72);
+  background-color: rgba(11, 21, 42, 0.72);
   border-color: var(--color-border);
 }
 
@@ -1091,7 +1094,7 @@ dialog::backdrop {
   justify-content: center;
   min-height: 38px;
   padding-inline: 0.42rem;
-  background-color: rgba(7, 8, 46, 0.72);
+  background-color: rgba(11, 21, 42, 0.72);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-chamfer);
   font-family: var(--font-display);
@@ -1123,7 +1126,7 @@ dialog::backdrop {
 .filter-footer {
   margin-top: 0.65rem;
   padding-top: 0.6rem;
-  border-top: 1px solid rgba(34, 43, 95, 0.75);
+  border-top: 1px solid rgba(34, 54, 95, 0.75);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1237,7 +1240,7 @@ dialog::backdrop {
   width: 100%;
   padding: 0;
   border: 0;
-  background: #030323;
+  background: #080f1e;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   text-align: left;
@@ -1272,7 +1275,7 @@ dialog::backdrop {
 }
 
 .ribbon-category {
-  background-color: rgba(4, 4, 38, 0.92);
+  background-color: rgba(8, 17, 34, 0.92);
   color: var(--color-white);
   padding: 0.34rem 1.15rem 0.34rem 0.7rem;
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
@@ -1291,13 +1294,18 @@ dialog::backdrop {
   clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .status-disponible {
+  background-color: var(--color-wa);
+  color: #ffffff;
+}
+
+.status-0km {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
@@ -1308,7 +1316,7 @@ dialog::backdrop {
 }
 
 .status-vendido {
-  background-color: #28326a;
+  background-color: #283e6a;
   color: var(--color-white);
 }
 
@@ -1322,7 +1330,7 @@ dialog::backdrop {
   justify-content: space-between;
   align-items: center;
   padding: 0.45rem 0.8rem;
-  background: linear-gradient(180deg, rgba(4, 4, 38, 0) 0%, rgba(4, 4, 38, 0.94) 48%);
+  background: linear-gradient(180deg, rgba(8, 17, 34, 0) 0%, rgba(8, 17, 34, 0.94) 48%);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
@@ -1371,7 +1379,7 @@ dialog::backdrop {
 .card-price {
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.25rem;
   color: var(--color-white);
   white-space: nowrap;
@@ -1398,7 +1406,7 @@ dialog::backdrop {
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1508,7 +1516,7 @@ dialog::backdrop {
 .carousel-viewport {
   position: relative;
   border: 1px solid var(--color-border-strong);
-  background-color: #030221;
+  background-color: #070e1c;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1530,7 +1538,7 @@ dialog::backdrop {
   height: 42px;
   display: inline-grid;
   place-items: center;
-  background-color: rgba(7, 8, 46, 0.88);
+  background-color: rgba(11, 21, 42, 0.88);
   border: 1px solid var(--color-border-strong);
   color: var(--color-white);
   border-radius: var(--radius-chamfer);
@@ -1554,7 +1562,7 @@ dialog::backdrop {
   gap: 0.4rem;
   min-height: 40px;
   padding: 0.4rem 0.78rem;
-  background-color: rgba(7, 8, 46, 0.9);
+  background-color: rgba(11, 21, 42, 0.9);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-chamfer);
   color: var(--color-white);
@@ -1617,7 +1625,7 @@ dialog.lightbox-dialog {
   max-height: calc(100dvh - 1.25rem);
   width: 100%;
   height: calc(100dvh - 1.25rem);
-  background-color: #040427;
+  background-color: #091122;
   border: 1px solid var(--color-border-strong);
   overflow: hidden;
 }
@@ -1634,7 +1642,7 @@ dialog.lightbox-dialog[open] {
   align-items: center;
   justify-content: center;
   padding: 0.75rem;
-  background-color: #030221;
+  background-color: #070e1c;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1808,7 +1816,7 @@ dialog.lightbox-dialog[open] {
   min-height: 340px;
   height: 100%;
   width: 100%;
-  background-color: #06072b;
+  background-color: #0a1427;
   border-top: 1px solid var(--color-border);
 }
 
@@ -1826,11 +1834,11 @@ dialog.lightbox-dialog[open] {
 }
 
 .leaflet-container {
-  background-color: #06072b;
+  background-color: #0a1427;
 }
 
 .leaflet-container .leaflet-control-attribution {
-  background-color: rgba(4, 4, 38, 0.94) !important;
+  background-color: rgba(8, 17, 34, 0.94) !important;
   color: #c1cbee !important;
   padding: 2px 6px !important;
   border-top: 1px solid var(--color-border);
@@ -1861,9 +1869,9 @@ dialog.lightbox-dialog[open] {
 /* Leaflet popup theming */
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background-color: #07082e;
+  background-color: #0b152a;
   color: #ffffff;
-  border: 1px solid #ef8928;
+  border: 1px solid #c41a1e;
   border-radius: 2px;
 }
 
@@ -1920,7 +1928,7 @@ dialog.lightbox-dialog[open] {
   display: block;
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.75rem;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -2061,7 +2069,7 @@ dialog.lightbox-dialog[open] {
 }
 
 .status-seg-btn[data-active='true'][data-val='vendido'] {
-  background-color: #35417f;
+  background-color: #354e7f;
   color: var(--color-white);
 }
 
@@ -2090,7 +2098,7 @@ dialog.lightbox-dialog[open] {
   color: var(--color-on-accent);
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -2170,7 +2178,7 @@ dialog.lightbox-dialog[open] {
   right: 4px;
   width: 26px;
   height: 26px;
-  background: rgba(4, 4, 38, 0.9);
+  background: rgba(8, 17, 34, 0.9);
   border: 1px solid var(--color-accent);
   color: var(--color-white);
   display: grid;
@@ -2181,7 +2189,7 @@ dialog.lightbox-dialog[open] {
 .demo-prod-note {
   margin-top: 1.5rem;
   padding: 1rem 1.2rem;
-  background-color: #0a0d34;
+  background-color: #0c1932;
   border: 1px solid var(--color-border-strong);
   font-size: 0.9rem;
   color: var(--color-ink-secondary);
@@ -2191,7 +2199,7 @@ dialog.lightbox-dialog[open] {
 .site-footer {
   padding-block: 2rem;
   border-top: 1px solid var(--color-border);
-  background-color: #030221;
+  background-color: #070e1c;
   font-size: 0.9rem;
   color: var(--color-ink-secondary);
 }
@@ -2216,4 +2224,48 @@ dialog.lightbox-dialog[open] {
   box-shadow: var(--shadow-elevated);
   font-weight: 600;
   font-size: 0.95rem;
+}
+
+/* Ficha: los 3 vendedores de Florio para elegir con quién consultar */
+.detail-sellers {
+  margin-top: 0.25rem;
+}
+.detail-sellers-title {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+.detail-sellers ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.detail-seller {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.55rem 1rem;
+  background: var(--color-wa);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--radius-chamfer);
+  transition: background-color 160ms;
+}
+.detail-seller:hover {
+  background: var(--color-wa-hover);
+}
+.detail-seller span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.detail-seller strong {
+  font-weight: 700;
+}
+.detail-seller small {
+  font-size: 0.85rem;
+  opacity: 0.92;
 }

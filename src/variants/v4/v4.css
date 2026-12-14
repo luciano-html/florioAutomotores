@@ -1,19 +1,19 @@
 /* V4 · Premium geométrico — Peugeot / Audi. Cortes, planos y un solo acento. */
 html[data-variant='v4'] {
-  background: #0a0d1c;
+  background: #0a101c;
 }
 
 .vx[data-variant='v4'] {
-  --vx-bg: #0a0d1c;
-  --vx-surface: #11163a;
+  --vx-bg: #0a101c;
+  --vx-surface: #111f3a;
   --vx-ink: #ffffff;
-  --vx-ink-2: #a8aed6;
+  --vx-ink-2: #a8b7d6;
   --vx-line: rgba(255, 255, 255, 0.16);
-  --vx-brand: #1c2680;
-  --vx-accent: #ec8a2c;
-  --vx-accent-ink: #0a0f3d;
-  --vx-bar-bg: rgba(10, 13, 28, 0.9);
-  --vx-side-bg: #0a0d1c;
+  --vx-brand: #1f3c78;
+  --vx-accent: #c41a1e;
+  --vx-accent-ink: #ffffff;
+  --vx-bar-bg: rgba(10, 16, 28, 0.9);
+  --vx-side-bg: #0a101c;
   --vx-font-display: 'Chivo', 'Arial Black', sans-serif;
   --vx-font-body: 'Chivo', system-ui, sans-serif;
   --vx-title-weight: 800;
@@ -68,7 +68,7 @@ html[data-variant='v4'] {
 .vx[data-variant='v4'] .vx-slide-brand {
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: var(--vx-accent);
+  color: var(--vx-accent-text);
   opacity: 1;
 }
 .vx[data-variant='v4'] .vx-pill {
@@ -88,14 +88,14 @@ html[data-variant='v4'] {
 
 /* planos: catálogo sobre azul de marca */
 .vx[data-variant='v4'] .vx-catalog {
-  background: #0c1148;
+  background: #112243;
   margin-top: -56px;
   padding-top: calc(clamp(4rem, 9vw, 7rem) + 56px);
   clip-path: polygon(0 56px, 100% 0, 100% calc(100% - 56px), 0 100%);
   padding-bottom: calc(clamp(3rem, 8vw, 6rem) + 56px);
 }
 .vx[data-variant='v4'] .vx-finance {
-  background: #0a0d1c;
+  background: #0a101c;
   margin-top: -56px;
   padding-top: calc(clamp(2rem, 5vw, 3.5rem) + 56px);
   border: 0;
@@ -108,7 +108,7 @@ html[data-variant='v4'] {
   border-bottom: 6px solid #fff;
 }
 .vx[data-variant='v4'] .vx-card {
-  background: #0a0d1c;
+  background: #0a101c;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
   border-radius: 0;
 }
@@ -126,7 +126,7 @@ html[data-variant='v4'] {
 .vx[data-variant='v4'] .vx-badge {
   font-weight: 800;
   background: #fff;
-  color: #0a0d1c;
+  color: #0a101c;
 }
 
 .vx[data-variant='v4'] .vx-btn {
@@ -141,7 +141,7 @@ html[data-variant='v4'] {
 }
 .vx[data-variant='v4'] .vx-btn-ghost:hover {
   background: #fff;
-  color: #0a0d1c;
+  color: #0a101c;
 }
 .vx[data-variant='v4'] .vx-cat span {
   border-radius: 0;
@@ -153,14 +153,14 @@ html[data-variant='v4'] {
 .vx[data-variant='v4'] .vx-cat input:checked + span {
   background: #fff;
   border-color: #fff;
-  color: #0a0d1c;
+  color: #0a101c;
 }
 .vx[data-variant='v4'] input[type='search'],
 .vx[data-variant='v4'] select {
-  background: #0a0d1c;
+  background: #0a101c;
 }
 .vx[data-variant='v4'] .vx-footer {
-  background: #0a0d1c;
+  background: #0a101c;
   border-top: 6px solid var(--vx-brand);
 }
 
@@ -175,9 +175,9 @@ html[data-variant='v4'] {
 }
 
 .vx[data-variant='v4'] .vx-map {
-  --color-asphalt: #0a0d1c;
-  --color-bay: #11163a;
-  --color-steel: #1a2150;
+  --color-asphalt: #0a101c;
+  --color-bay: #111f3a;
+  --color-steel: #1a2c50;
   --color-border: rgba(255, 255, 255, 0.16);
   --color-border-strong: rgba(255, 255, 255, 0.3);
 }

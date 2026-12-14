@@ -3,24 +3,28 @@
 
 .vx {
   /* tokens por defecto; las variantes los pisan */
-  --vx-bg: #0a0d1c;
-  --vx-surface: #12162b;
-  --vx-ink: #f4f5fb;
-  --vx-ink-2: #a9aed0;
+  --vx-bg: #0a101c;
+  --vx-surface: #121a2b;
+  --vx-ink: #f4f6fb;
+  --vx-ink-2: #a9b6d0;
   --vx-line: rgba(255, 255, 255, 0.14);
-  --vx-brand: #1c2680;
-  --vx-accent: #ec8a2c;
-  --vx-accent-ink: #0a0f3d;
-  --vx-bar-bg: rgba(8, 10, 22, 0.72);
+  --vx-brand: #1f3c78;
+  /* Rojo Florio: acción principal. Verde Florio (oscurecido para AA con texto blanco): WhatsApp y "Disponible". */
+  --vx-accent: #c41a1e;
+  --vx-accent-ink: #ffffff;
+  --vx-accent-text: #ff8a8a;
+  --vx-wa: #1f7a35;
+  --vx-wa-ink: #ffffff;
+  --vx-bar-bg: rgba(8, 13, 22, 0.72);
   --vx-bar-ink: #ffffff;
   --vx-side-bg: #181818;
   --vx-side-ink: #ffffff;
   --vx-side-dim: #8f8f8f;
-  --vx-font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --vx-font-body: 'Barlow', system-ui, sans-serif;
+  --vx-font-display: 'Montserrat', system-ui, sans-serif;
+  --vx-font-body: 'Montserrat', system-ui, sans-serif;
   --vx-font-num: var(--vx-font-body);
   --vx-title-weight: 800;
-  --vx-title-style: italic;
+  --vx-title-style: normal;
   --vx-title-transform: uppercase;
   --vx-title-tracking: -0.01em;
   --vx-radius: 0px;
@@ -320,7 +324,7 @@
   transition: color 160ms;
 }
 .vx-side-link:hover {
-  color: var(--vx-accent);
+  color: var(--vx-accent-text);
 }
 .vx-side-meta {
   font-size: 0.78rem;
@@ -743,8 +747,13 @@
   color: #fff;
 }
 .vx-badge[data-status='disponible'] {
+  background: var(--vx-wa);
+  color: var(--vx-wa-ink);
+}
+.vx-badge[data-status='0km'] {
   background: var(--vx-accent);
   color: var(--vx-accent-ink);
+  font-weight: 700;
 }
 .vx-badge[data-status='reservado'] {
   background: #eab308;
@@ -814,8 +823,8 @@
   border-color: var(--vx-ink) !important;
 }
 .vx-btn-wa {
-  background: var(--vx-accent);
-  color: var(--vx-accent-ink);
+  background: var(--vx-wa);
+  color: var(--vx-wa-ink);
 }
 .vx-btn-wa:hover {
   filter: brightness(1.08);
@@ -846,7 +855,7 @@
 .vx-legacy h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.015em;
   text-transform: none;
   line-height: 0.98;
@@ -910,14 +919,14 @@ main#inicio {
   display: grid;
   justify-items: start;
   gap: 4px;
-  font-family: 'Barlow', system-ui, sans-serif;
+  font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.8rem;
 }
 .vx-switcher-toggle {
   min-height: 32px;
   padding: 0 0.8rem !important;
   border-radius: 100px;
-  background: rgba(10, 12, 24, 0.72);
+  background: rgba(10, 15, 24, 0.72);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   font-weight: 600;
@@ -926,7 +935,7 @@ main#inicio {
 .vx-switcher ul {
   padding: 4px;
   border-radius: 8px;
-  background: rgba(10, 12, 24, 0.95);
+  background: rgba(10, 15, 24, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 .vx-switcher a {
@@ -936,7 +945,7 @@ main#inicio {
   padding: 0 0.75rem;
   border-radius: 5px;
   text-decoration: none;
-  color: #cfd3ee;
+  color: #cfd9ee;
 }
 .vx-switcher a[aria-current='page'] {
   background: #fff;
@@ -1039,7 +1048,7 @@ main#inicio {
   font-size: clamp(4.5rem, 12vw, 9rem);
   line-height: 0.85;
   letter-spacing: var(--vx-title-tracking);
-  color: var(--vx-accent);
+  color: var(--vx-accent-text);
 }
 .vx-finance h2 {
   font-size: clamp(1.5rem, 3.2vw, 2.4rem);

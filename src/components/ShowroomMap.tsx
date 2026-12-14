@@ -38,17 +38,17 @@ export const ShowroomMap: React.FC<ShowroomMapProps> = ({ config }) => {
     const markers = config.branches.map((branch, idx) => {
       const pin = L.divIcon({
         className: 'palazzo-map-pin',
-        html: `<div style="width:42px;height:42px;border-radius:50%;background:#1c2680;border:3px solid #ec8a2c;display:grid;place-items:center;box-shadow:0 8px 20px rgba(3,6,30,0.65);color:#ffffff;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:16px;">${idx + 1}</div>`,
+        html: `<div style="width:42px;height:42px;border-radius:50%;background:#1f3c78;border:3px solid #c41a1e;display:grid;place-items:center;box-shadow:0 8px 20px rgba(7, 13, 26, 0.65);color:#ffffff;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:800;font-size:16px;">${idx + 1}</div>`,
         iconSize: [42, 42],
         iconAnchor: [21, 21],
       });
       return L.marker(branch.coords, { icon: pin })
         .addTo(map)
         .bindPopup(
-          `<div style="font-family:'Barlow',sans-serif;padding:2px 4px;">
+          `<div style="font-family:'Montserrat',sans-serif;padding:2px 4px;">
             <strong style="font-size:14px;text-transform:uppercase;">${branch.name}</strong><br/>
-            <span style="font-size:12px;color:#3d4aa3;">${branch.address}, ${config.city}</span><br/>
-            <span style="font-size:12px;color:#d57618;font-weight:700;">WhatsApp: ${config.whatsappDisplayPrimary}</span>
+            <span style="font-size:12px;color:#3d5fa3;">${branch.address}, ${config.city}</span><br/>
+            <span style="font-size:12px;color:#a51418;font-weight:700;">WhatsApp: ${config.whatsappDisplayPrimary}</span>
           </div>`
         );
     });

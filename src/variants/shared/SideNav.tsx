@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, PalazzoEmblem } from '../../components/Icons';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, FlorioEmblem } from '../../components/Icons';
 import { NavAction, NavLinkItem, NavSection, NavSectionId } from './navContent';
 
 interface SideNavProps {
@@ -154,7 +154,7 @@ export function SideNav({
         aria-hidden={!open}
       >
         <div className="vx-side-actions">
-          <PalazzoEmblem size={40} />
+          <FlorioEmblem size={40} />
           <button type="button" className="vx-side-close" onClick={onClose} aria-label="Cerrar menú" data-autofocus>
             <CloseIcon size={18} />
           </button>

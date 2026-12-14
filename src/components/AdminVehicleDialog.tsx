@@ -293,7 +293,7 @@ export const AdminVehicleDialog: React.FC<AdminVehicleDialogProps> = ({
               style={{
                 padding: '0.75rem 1rem',
                 marginBottom: '1rem',
-                backgroundColor: 'rgba(239, 137, 40, 0.16)',
+                backgroundColor: 'rgba(196, 26, 30, 0.16)',
                 border: '1px solid var(--color-accent-vivid)',
                 color: '#ffffff',
                 fontSize: '0.92rem',
