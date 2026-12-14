@@ -21,6 +21,12 @@
         "value": "chivo",
         "createdAt": "2026-12-12T13:30:25.791Z",
         "reason": "Intentional: each landing card previews its proposal's typeface; user approved these fonts with the briefs (usa @fontsource)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-14T23:00:58.881Z",
+        "reason": "user confirmed: D5 del plan (prompts/plan-implementacion.md), Montserrat para marca, portada y ventajas"
       }
     ]
   }
