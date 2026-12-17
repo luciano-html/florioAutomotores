@@ -21,3 +21,5 @@ Thumbs.db
 .impeccable/hook.cache.json
 .impeccable/config.local.json
 _to_delete/
+
+.vercel

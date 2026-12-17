@@ -1,0 +1,8 @@
+node_modules
+dist
+_to_delete
+docs
+docs-clonado
+prompts
+.impeccable
+*.tsbuildinfo
