@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: Vite + React + TypeScript, build multipágina (portada + v2/v3/v4 + ventajas), rutas relativas, demo publicable en Vercel.
+delegated: Vite + React + TypeScript, un solo sitio (`index.html` → `src/app/`), rutas relativas, publicado en Vercel con deploy automático desde GitHub.
 
 ## Users
 
