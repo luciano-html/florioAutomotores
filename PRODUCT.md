@@ -13,7 +13,7 @@ delegated: Vite + React + TypeScript, un solo sitio (`index.html` → `src/app/`
 ## Users
 
 1. **Compradores de 0 KM y usados en Santa Fe capital:** Llegan desde Instagram `@florioautomotores` (hoy tocan uno de los tres `wa.link` de la bio) o buscando la agencia en Google. Quieren ver rápido el stock real, separar 0 KM de usados, filtrar por categoría (`Auto`, `SUV`, `Pick-up`), marca, año o km, recorrer las fotos reales y escribirle por WhatsApp al vendedor que prefieran con la unidad ya escrita.
-2. **Equipo comercial de Florio Automotores:** Tres vendedores con WhatsApp propio (Agustín Florio, Nicolás Mendizabal y Felipe Florio) y dos locales (Francia 2025 y Monseñor Zaspe 3556). Necesitan cargar ingresos desde el celular, cambiar estados (`Disponible`, `Reservado`, `Vendido`) en un toque y elegir qué unidades van destacadas.
+2. **Equipo comercial de Florio Automotores:** Tres vendedores con WhatsApp propio (Agustín Florio, Nicolás Mendizabal y Felipe Florio) y dos locales (Francia 2025 y Monseñor Zazpe 3556). Necesitan cargar ingresos desde el celular, cambiar estados (`Disponible`, `Reservado`, `Vendido`) en un toque y elegir qué unidades van destacadas.
 
 ## Product Purpose
 
@@ -26,7 +26,7 @@ En vez de preguntar "¿qué tienen?" por WhatsApp y recibir fotos una por una, e
 ## Operating Context
 
 - **Escena comercial real:** Concesionaria de 0 KM y usados en Santa Fe capital, ~3.300 seguidores y 440 publicaciones en Instagram, posts con fotos limpias en la calle o en el salón (sin flyer). Logo "FA" con F roja y A verde sobre blanco y marco azul.
-- **Locales:** Francia 2025 (coordenada verificada) y Monseñor Zaspe 3556 (coordenada aproximada, a confirmar).
+- **Locales:** Francia 2025 (coordenada verificada) y Monseñor Zazpe 3556 (coordenada interpolada de OSM, coincide con Google Maps; a confirmar con el cliente).
 - **Horarios:** a confirmar con el cliente.
 - **Modo demo comercial:** el panel `#admin` queda accesible sin login, con persistencia local (`florio_vehicles_v1`). El pase a producción está en `PRODUCCION.md`.
 
@@ -47,7 +47,7 @@ En vez de preguntar "¿qué tienen?" por WhatsApp y recibir fotos una por una, e
 ## Evidence on Hand
 
 - Relevamiento de `https://www.instagram.com/florioautomotores/` del 14/12/2026: bio, 3 vendedores, 2 locales y captions de 8 unidades disponibles (`docs-clonado/BRIEF-florio.md`, `docs-clonado/CATALOGO-florio.md`).
-- Coordenadas OSM Nominatim: Francia 2025 (`-31.6507756, -60.7160154`); Monseñor Zaspe 3556 aproximada (`-31.6517, -60.7335`).
+- Coordenadas OSM Nominatim: Francia 2025 (`-31.6507756, -60.7160154`); Monseñor Zazpe 3556 interpolada entre los números 3502 y 3598 (`-31.6538, -60.72184`).
 - 48 fotos reales (6 por unidad) en `public/vehicles/`.
 
 ## Product Principles

@@ -1,0 +1,234 @@
+/* /ventajas: mismo sistema que el catálogo (base.css). */
+.v-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem var(--side);
+  background: var(--asphalt);
+  color: #fff;
+}
+.v-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.v-top :focus-visible,
+.v-dark :focus-visible,
+.v-hero :focus-visible {
+  outline-color: var(--yellow);
+}
+:focus-visible {
+  outline-color: var(--ink);
+}
+
+.v-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-areas: 'title shot' 'lead shot';
+  align-items: end;
+  gap: 1.5rem 4rem;
+  padding: 5rem var(--side) 5.5rem;
+  background: var(--asphalt);
+  color: #fff;
+}
+.v-hero h1 {
+  grid-area: title;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 0.98;
+  max-width: 14ch;
+}
+.v-hero > p {
+  grid-area: lead;
+  align-self: start;
+  max-width: 46ch;
+  color: #e6e6e6;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+}
+.v-shot {
+  grid-area: shot;
+  margin: 0;
+}
+.v-shot img {
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 70%;
+  border-radius: var(--radius);
+}
+.v-shot figcaption {
+  margin-top: 0.6rem;
+  color: var(--on-dark-2);
+  font-size: 0.9rem;
+}
+
+.v-block {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 1rem 4rem;
+  padding: 5rem var(--side);
+}
+.v-block > h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  align-self: start;
+  position: sticky;
+  top: 5.5rem;
+}
+.v-dark {
+  background: var(--asphalt);
+  color: #fff;
+}
+.v-list {
+  margin: 0;
+}
+.v-list > div {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 0;
+  border-top: 1.5px solid var(--line);
+}
+.v-dark .v-list > div {
+  border-color: var(--line-dark);
+}
+.v-list dt {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.v-list dd {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.v-dark .v-list dd {
+  color: var(--on-dark-2);
+}
+.v-lead,
+.v-table,
+.v-note {
+  grid-column: 2;
+}
+.v-lead {
+  font-size: 1.15rem;
+}
+.v-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.v-table th {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-narrow);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.v-table td {
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.v-table td:first-child {
+  color: var(--muted);
+}
+.v-table td:last-child {
+  font-weight: 600;
+}
+.v-note {
+  color: var(--muted);
+}
+.v-ask {
+  background: #dddad3;
+}
+.v-ask ol {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pedido;
+}
+.v-ask li {
+  counter-increment: pedido;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1.5px solid var(--line);
+  font-size: 1.15rem;
+}
+.v-ask li::before {
+  content: counter(pedido);
+  font-family: var(--font-narrow);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--red);
+}
+.v-ask .btn {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 1rem;
+}
+
+.v-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem var(--side);
+  background: var(--asphalt-2);
+  color: var(--on-dark-2);
+  font-size: 0.95rem;
+}
+.v-foot a {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .v-hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'lead' 'shot';
+    padding-block: 3rem 3.5rem;
+  }
+  .v-shot img {
+    aspect-ratio: 4 / 3;
+  }
+  .v-block {
+    grid-template-columns: 1fr;
+    padding-block: 3.5rem;
+  }
+  .v-block > h2 {
+    position: static;
+  }
+  .v-lead,
+  .v-table,
+  .v-note,
+  .v-ask ol,
+  .v-ask .btn {
+    grid-column: 1;
+  }
+  .v-table thead {
+    display: none;
+  }
+  .v-table tr {
+    display: grid;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .v-table td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+}

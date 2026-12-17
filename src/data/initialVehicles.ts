@@ -8,7 +8,7 @@ import { DealershipConfig, Vehicle } from '../types/vehicle';
  */
 
 const FRANCIA = 'Francia 2025';
-const ZASPE = 'Monseñor Zaspe 3556';
+const ZAZPE = 'Monseñor Zazpe 3556';
 
 export const DEFAULT_CONFIG: DealershipConfig = {
   businessName: 'Florio Automotores',
@@ -34,11 +34,11 @@ export const DEFAULT_CONFIG: DealershipConfig = {
       coords: [-31.6507756, -60.7160154],
     },
     {
-      id: 'zaspe',
-      name: 'Local Zaspe',
-      address: ZASPE,
-      // Aproximada (centro de la calle): OSM no tiene la numeración. A confirmar con el cliente.
-      coords: [-31.6517, -60.7335],
+      id: 'zazpe',
+      name: 'Local Zazpe',
+      address: ZAZPE,
+      // Interpolada entre Monseñor Zazpe 3502 y 3598 (direcciones de OSM); coincide con Google Maps.
+      coords: [-31.6538, -60.72184],
     },
   ],
   hoursSchedule: 'Horarios a confirmar · Consultá por WhatsApp',

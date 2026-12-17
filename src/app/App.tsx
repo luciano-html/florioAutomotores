@@ -1,7 +1,8 @@
-import { buildWhatsAppGeneralUrl, buildWhatsAppVehicleUrl, formatYearKm } from '../utils/whatsapp';
+import { buildWhatsAppGeneralUrl } from '../utils/whatsapp';
 import { AdminPanel } from './admin/AdminPanel';
 import { BranchMap } from './BranchMap';
 import { Catalog } from './Catalog';
+import { HeroCarousel } from './HeroCarousel';
 import { FlorioEmblem, InstagramIcon, WhatsAppIcon } from './Icons';
 import { mapsUrl, waGeneral } from './links';
 import { useCatalog } from './useCatalog';
@@ -14,149 +15,105 @@ export function App() {
   if (app.isAdminView) {
     return (
       <>
-        <AdminPanel
-          vehicles={vehicles}
-          config={config}
-          {...app.admin}
-          onBackToCatalog={() => app.toggleView(false)}
-        />
+        <AdminPanel vehicles={vehicles} config={config} {...app.admin} onBackToCatalog={() => app.toggleView(false)} />
         <Toast message={app.toastMessage} />
       </>
     );
   }
 
   const inStock = vehicles.filter((v) => v.status !== 'vendido').length;
-  const lead = featured[0] ?? vehicles.find((v) => v.status === 'disponible') ?? vehicles[0];
-  const [francia] = config.branches;
-  const storefront = vehicles.find((v) => v.id === 'bmw-125i-sportive-2009')?.images[3];
+  const slides = featured.length ? featured.slice(0, 4) : vehicles.filter((v) => v.status === 'disponible').slice(0, 1);
+  const posts = vehicles.filter((v) => v.instagramPostUrl && v.images[1]).slice(0, 6);
+
+  const pay = [
+    { h: 'Financiación', p: 'Preguntá por las cuotas de la unidad que te interesa.', cta: 'Consultar financiación', msg: 'Quería consultar por la financiación.' },
+    { h: 'Tomamos tu usado', p: 'Lo cotizamos y lo dejás como parte de pago. Mandá marca, modelo, año y kilómetros.', cta: 'Cotizar mi usado', msg: 'Quería cotizar mi usado para dejarlo como parte de pago.' },
+    { h: 'Consignaciones', p: 'Dejás tu auto con nosotros y lo vendemos por vos.', cta: 'Preguntar', msg: 'Quería consultar cómo funciona la consignación para vender mi auto.' },
+  ];
 
   return (
     <>
       <a className="skip" href="#stock">
         Saltar al stock
       </a>
+      <span id="top" />
 
-      <header className="ts-playbill opening">
-        <p className="context">
-          <FlorioEmblem size={44} className="emblem" />
-          <span className="wordmark">{config.businessName}</span>
-        </p>
-        <h1 className="title">0 KM y usados en Santa Fe</h1>
-        <div className="work">
-          <span>{config.branches.map((b) => b.address).join(' y ')}</span>
-          <span>Financiación</span>
-          <span>Tomamos tu usado</span>
-        </div>
-        <div className="action">
-          <a className="ts-button" href="#stock">
-            Ver los {inStock} autos
-          </a>
-          <a className="quiet-link" href={waGeneral(config, 'Quería hacer una consulta.')} target="_blank" rel="noopener">
-            o escribinos por WhatsApp
-          </a>
-        </div>
-        <nav className="menu" data-ts-menu aria-label="Secciones">
-          <a href="#stock">Stock</a>
-          <a href="#pago">Financiación y canje</a>
-          <a href="#locales">Locales</a>
-          <a href="#vendedores" data-ts-keep>
-            Vendedores
-          </a>
-        </nav>
-      </header>
+      <HeroCarousel slides={slides} config={config} inStock={inStock} paused={Boolean(app.selectedVehicle)} onOpen={app.setSelectedVehicle} />
 
-      <main className="ts-flow">
-        {storefront && francia && (
-          <section className="piece-2 arrival" aria-labelledby="arrival-title">
-            <h2 className="heading" id="arrival-title">
-              Pasá a verlos por el local
-            </h2>
-            <figure className="work">
-              <img src={storefront} alt="BMW 125i negro estacionado frente al local de Florio Automotores" width={1086} height={1433} />
-              <figcaption>
-                {francia.name}, {francia.address}
-              </figcaption>
-            </figure>
-          </section>
-        )}
-
-        {lead && (
-          <section className="piece-3 lead" aria-labelledby="lead-title">
-            <div className="heading">
-              <h2 className="ts-title" id="lead-title">
-                {lead.brand} {lead.model}
-              </h2>
-              <p className="lead-kind">
-                {formatYearKm(lead)} · {lead.category} · {lead.transmission} · {lead.color}
-              </p>
-              <p className="lead-copy">{lead.description}</p>
-              <div className="lead-actions">
-                <button type="button" className="btn btn-red" onClick={() => app.setSelectedVehicle(lead)}>
-                  Ver fotos y datos
-                </button>
-                <a className="btn btn-green" href={buildWhatsAppVehicleUrl(lead, config)} target="_blank" rel="noopener">
-                  <WhatsAppIcon size={18} />
-                  Consultar por este auto
-                </a>
-              </div>
-            </div>
-            <img
-              className="work"
-              src={lead.images[0]}
-              alt={`${lead.brand} ${lead.model}, ${lead.color}`}
-              width={1212}
-              height={1600}
-            />
-            {lead.images[4] && <img className="other" src={lead.images[4]} alt="Interior de la misma unidad" loading="lazy" />}
-          </section>
-        )}
-
+      <main>
         <Catalog app={app} />
 
-        <section className="piece-5 price" aria-labelledby="price-title">
-          <h2 className="heading" id="price-title">
-            ¿Cuánto sale?
-          </h2>
-          <p className="context">
-            Si un auto dice «Consultar», el vendedor te pasa el precio por WhatsApp, junto con las formas de pago para esa unidad.
-          </p>
-        </section>
-
-        <section className="piece-6 pay" id="pago" aria-labelledby="pay-title">
-          <h2 className="heading" id="pay-title">
-            Financiación, canje y consignación
-          </h2>
-          <ul className="records">
-            <li>
-              <h3>Financiación</h3>
-              <p>Preguntá por las cuotas de la unidad que te interesa.</p>
-              <a href={waGeneral(config, 'Quería consultar por la financiación.')} target="_blank" rel="noopener">
-                Consultar financiación
-              </a>
-            </li>
-            <li>
-              <h3>Tomamos tu usado</h3>
-              <p>Dejalo como parte de pago. Mandá marca, modelo, año y kilómetros para cotizarlo.</p>
-              <a href={waGeneral(config, 'Quería cotizar mi usado para dejarlo como parte de pago.')} target="_blank" rel="noopener">
-                Cotizar mi usado
-              </a>
-            </li>
-            <li>
-              <h3>Consignación</h3>
-              <p>Si querés vender tu auto, lo dejás en el local y lo vendemos por vos.</p>
-              <a href={waGeneral(config, 'Quería consultar cómo funciona la consignación para vender mi auto.')} target="_blank" rel="noopener">
-                Preguntar por consignación
-              </a>
-            </li>
+        <section className="pay" id="pago" aria-labelledby="price-title">
+          <div className="pay-lead">
+            <h2 id="price-title">¿Cuánto sale?</h2>
+            <p>Si un auto dice «Consultar», el vendedor te pasa el precio por WhatsApp, junto con las formas de pago para esa unidad.</p>
+          </div>
+          <ul className="pay-list">
+            {pay.map((r) => (
+              <li key={r.h}>
+                <div>
+                  <h3>{r.h}</h3>
+                  <p>{r.p}</p>
+                </div>
+                <a className="btn btn-green" href={waGeneral(config, r.msg)} target="_blank" rel="noopener">
+                  {r.cta}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section className="piece-7 branches" id="locales" aria-labelledby="branches-title">
-          <div className="other">
-            <h2 className="ts-title" id="branches-title">
-              Dos locales en {config.city}
-            </h2>
-            <ol className="branch-list">
+        <section className="steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">Cómo se consulta un auto</h2>
+          <ol>
+            <li>
+              <h3>Elegís el auto</h3>
+              <p>Abrís la ficha y mirás las fotos reales, el año, los kilómetros y en qué local está.</p>
+            </li>
+            <li>
+              <h3>Elegís con quién hablar</h3>
+              <p>{config.sellers.map((s) => s.name.split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' o $1')}: cada uno atiende su WhatsApp.</p>
+            </li>
+            <li>
+              <h3>Te llega el mensaje armado</h3>
+              <p>El WhatsApp sale con el auto, el año, los kilómetros y el local ya escritos.</p>
+            </li>
+          </ol>
+        </section>
+
+        {posts.length > 0 && (
+          <section className="insta" aria-labelledby="insta-title">
+            <div className="insta-head">
+              <h2 id="insta-title">Cada auto del stock tiene su publicación en {config.instagramHandle}</h2>
+              <a className="btn btn-dark" href={config.instagramUrl} target="_blank" rel="noopener">
+                <InstagramIcon size={18} />
+                Ver Instagram
+              </a>
+            </div>
+            <ul className="insta-grid">
+              {posts.map((v) => (
+                <li key={v.id}>
+                  <a href={v.instagramPostUrl} target="_blank" rel="noopener" aria-label={`Publicación de ${v.brand} ${v.model} en Instagram`}>
+                    <img src={v.images[1]} alt="" loading="lazy" width={540} height={720} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
+
+      <footer className="site-footer" id="locales">
+        <div className="foot-main">
+          <div className="foot-map">
+            <BranchMap config={config} />
+          </div>
+          <div className="foot-data">
+            <div className="foot-intro">
+              <h2>Dónde estamos</h2>
+              <p>Dos locales en {config.city} capital, con 0 KM y usados.</p>
+            </div>
+            <ul className="foot-branches">
               {config.branches.map((b, i) => (
                 <li key={b.id}>
                   <span className="pin" aria-hidden="true">
@@ -164,66 +121,76 @@ export function App() {
                   </span>
                   <div>
                     <strong>{b.address}</strong>
-                    <span>{b.name}</span>
-                    <a href={mapsUrl(b.address, config.city)} target="_blank" rel="noopener">
-                      Cómo llegar
-                    </a>
+                    <span>
+                      {b.name} · {config.city}
+                    </span>
                   </div>
+                  <a href={mapsUrl(b.address, config.city)} target="_blank" rel="noopener">
+                    Cómo llegar <span aria-hidden="true">↗</span>
+                  </a>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <div className="foot-facts">
+              <div>
+                <h3>Horarios</h3>
+                <p>A confirmar. Escribinos antes de ir y te decimos en qué local está el auto.</p>
+              </div>
+              <div>
+                <h3>Qué hacemos</h3>
+                <p>{config.servicesSummary}</p>
+              </div>
+            </div>
+            <div className="foot-sellers" id="vendedores">
+              <h3>Hablá con un vendedor</h3>
+              <ul>
+                {config.sellers.map((s) => (
+                  <li key={s.id}>
+                    <div>
+                      <strong>{s.name}</strong>
+                      <span>{s.display}</span>
+                    </div>
+                    <a
+                      className="btn btn-green"
+                      href={buildWhatsAppGeneralUrl(config, `Hola ${s.name.split(' ')[0]}! Quería hacer una consulta.`, s.phone)}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Escribirle a ${s.name} por WhatsApp`}
+                    >
+                      <WhatsAppIcon size={18} />
+                      Escribir
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="work">
-            <BranchMap config={config} />
-          </div>
-          <p className="context">
-            Los horarios están por confirmar. Antes de ir, escribinos y te decimos en qué local está el auto que querés ver.
+        </div>
+        <div className="foot-strip">
+          <p className="foot-brand">
+            <FlorioEmblem size={34} />
+            <span>
+              <strong>{config.businessName}</strong>
+              <span>
+                {config.branches.map((b) => b.address).join(' · ')} · {config.city}
+              </span>
+            </span>
           </p>
-        </section>
-
-        <section className="piece-8 sellers" id="vendedores" aria-labelledby="sellers-title">
-          <h2 className="heading" id="sellers-title">
-            Hablá directo con un vendedor
-          </h2>
-          <ul className="records">
-            {config.sellers.map((s) => (
-              <li key={s.id}>
-                <span className="seller-name">{s.name}</span>
-                <a
-                  className="btn btn-green"
-                  href={buildWhatsAppGeneralUrl(config, `Hola ${s.name.split(' ')[0]}! Quería hacer una consulta.`, s.phone)}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <WhatsAppIcon size={18} />
-                  {s.display}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="action">
-            <a href={config.instagramUrl} target="_blank" rel="noopener" className="insta">
-              <InstagramIcon size={20} />
-              Los ingresos nuevos también están en {config.instagramHandle}
+          <div className="foot-links">
+            <a href={config.instagramUrl} target="_blank" rel="noopener">
+              <InstagramIcon size={16} />
+              {config.instagramHandle}
             </a>
+            <a href={buildWhatsAppGeneralUrl(config)} target="_blank" rel="noopener">
+              <WhatsAppIcon size={16} />
+              {config.whatsappDisplayPrimary}
+            </a>
+            <a href="./ventajas.html">Por qué tener catálogo web</a>
+            <button type="button" onClick={() => app.toggleView(true)}>
+              Panel de gestión
+            </button>
           </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <p className="foot-brand">
-          <FlorioEmblem size={32} />
-          <span className="wordmark">{config.businessName}</span>
-        </p>
-        <p>{config.servicesSummary}</p>
-        <p>
-          {config.branches.map((b) => b.address).join(' · ')} · {config.city}
-        </p>
-        <p className="foot-small">
-          Demo del catálogo web. <button type="button" onClick={() => app.toggleView(true)}>
-            Panel de gestión
-          </button>
-        </p>
+        </div>
       </footer>
 
       <VehicleSheet vehicle={app.selectedVehicle} config={config} onClose={() => app.setSelectedVehicle(null)} />

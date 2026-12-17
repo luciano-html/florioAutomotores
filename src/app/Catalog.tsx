@@ -1,5 +1,5 @@
 import { CatalogFilters, Vehicle, VehicleCategory } from '../types/vehicle';
-import { formatVehiclePrice, formatYearKm, getStatusLabel } from '../utils/whatsapp';
+import { formatVehiclePrice, getStatusLabel } from '../utils/whatsapp';
 import { thumbOf } from './links';
 import { useCatalog } from './useCatalog';
 
@@ -25,11 +25,9 @@ export function Catalog({ app }: { app: App }) {
   const n = filteredVehicles.length;
 
   return (
-    <section className="piece-4 stock" id="stock" aria-labelledby="stock-title">
+    <section className="stock" id="stock" aria-labelledby="stock-title">
       <div className="stock-head">
-        <h2 className="ts-title" id="stock-title">
-          El stock de hoy
-        </h2>
+        <h2 id="stock-title">El stock de hoy</h2>
         <p className="count" aria-live="polite">
           {n === 1 ? '1 auto' : `${n} autos`}
           {app.hasActiveFilters ? ' con estos filtros' : ''}
@@ -47,21 +45,16 @@ export function Catalog({ app }: { app: App }) {
           />
         </label>
 
-        <fieldset className="segmented">
+        <fieldset className="chips">
           <legend>Estado</legend>
           {CONDITIONS.map((c) => (
-            <button
-              key={c.value}
-              type="button"
-              aria-pressed={filters.condition === c.value}
-              onClick={() => set({ condition: c.value })}
-            >
+            <button key={c.value} type="button" aria-pressed={filters.condition === c.value} onClick={() => set({ condition: c.value })}>
               {c.label}
             </button>
           ))}
         </fieldset>
 
-        <fieldset className="segmented">
+        <fieldset className="chips">
           <legend>Tipo</legend>
           {presentCategories.map((c) => (
             <button key={c} type="button" aria-pressed={filters.category === c} onClick={() => set({ category: c })}>
@@ -121,10 +114,10 @@ export function Catalog({ app }: { app: App }) {
           </button>
         </div>
       ) : (
-        <ul className="records grid">
+        <ul className="grid">
           {filteredVehicles.map((v, i) => (
             <li key={v.id}>
-              <VehicleCard vehicle={v} eager={i < 3} onOpen={() => app.setSelectedVehicle(v)} />
+              <VehicleCard vehicle={v} eager={i < 4} onOpen={() => app.setSelectedVehicle(v)} />
             </li>
           ))}
         </ul>
@@ -133,29 +126,34 @@ export function Catalog({ app }: { app: App }) {
   );
 }
 
+/** Tarjeta: el año y los km van impresos sobre la foto, como un rótulo. */
 function VehicleCard({ vehicle: v, eager, onOpen }: { vehicle: Vehicle; eager: boolean; onOpen: () => void }) {
   const cover = v.images[0] ?? '';
   const thumb = thumbOf(cover);
-  const unavailable = v.status !== 'disponible';
+  const zero = v.condition === '0km';
 
   return (
     <button type="button" className={`card${v.status === 'vendido' ? ' is-sold' : ''}`} onClick={onOpen}>
       <span className="card-photo">
         <img
           src={thumb ?? cover}
-          {...(thumb ? { srcSet: `${thumb} 540w, ${cover} 1080w`, sizes: '(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 30vw' } : {})}
+          {...(thumb ? { srcSet: `${thumb} 540w, ${cover} 1080w`, sizes: '(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 23vw' } : {})}
           alt=""
           loading={eager ? 'eager' : 'lazy'}
           width={540}
           height={720}
         />
-        {unavailable && <span className={`state state-${v.status}`}>{getStatusLabel(v.status)}</span>}
+        <span className={zero ? 'rotulo rotulo-zero' : 'rotulo'} aria-hidden="true">
+          <span className="rotulo-big">{zero ? '0 KM' : v.year}</span>
+          <span className="rotulo-small">{zero ? 'ENTREGA INMEDIATA' : `${v.km.toLocaleString('es-AR')} KM`}</span>
+        </span>
+        {v.status !== 'disponible' && <span className={`state state-${v.status}`}>{getStatusLabel(v.status)}</span>}
       </span>
       <span className="card-name">
         {v.brand} {v.model}
       </span>
       <span className="card-facts">
-        {formatYearKm(v)} · {v.category} · {v.transmission}
+        {zero ? '0 KM' : `${v.year} · ${v.km.toLocaleString('es-AR')} km`} · {v.category} · {v.transmission} · {v.color}
       </span>
       <span className="card-price">{formatVehiclePrice(v)}</span>
     </button>

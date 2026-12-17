@@ -11,11 +11,16 @@ npm run dev   # http://127.0.0.1:5174
 
 ## Sitio
 
-Una sola página (`index.html` → `src/app/`): portada, el local, el destacado, el stock con filtros, precio, financiación y canje, locales con mapa y vendedores. Cada auto abre una ficha con fotos, datos y los tres vendedores por WhatsApp.
+Dos páginas:
+
+| Página | Qué es |
+|---|---|
+| `/` (`index.html` → `src/app/`) | El catálogo: hero con los destacados, stock con filtros, precio y formas de pago, cómo se consulta, Instagram y footer con el mapa de los dos locales y los vendedores |
+| `/ventajas` (`ventajas.html`) | Por qué conviene tener el catálogo web |
 
 `#admin` (o "Panel de gestión" en el pie) abre el panel de gestión, sin clave en la demo. Los cambios se guardan en el navegador.
 
-El diseño salió de taste-skill (dirección "playbill"); el sistema está en `DESIGN.md`.
+El diseño es la dirección "Parabrisas pintado" de impeccable; el sistema está en `DESIGN.md` y los mockups en `docs/mockups/`.
 
 ## Fotos de las unidades
 

@@ -1,6 +1,6 @@
 # Guía de Transición: De Demo Comercial a Producción Real — Florio Automotores
 
-Este documento detalla qué decisiones se tomaron para la **demostración comercial en vivo** frente a **Florio Automotores** (`@florioautomotores`, Francia 2025 y Monseñor Zaspe 3556, Santa Fe capital) y qué cambios técnicos corresponden al pasar a la **versión productiva real**.
+Este documento detalla qué decisiones se tomaron para la **demostración comercial en vivo** frente a **Florio Automotores** (`@florioautomotores`, Francia 2025 y Monseñor Zazpe 3556, Santa Fe capital) y qué cambios técnicos corresponden al pasar a la **versión productiva real**.
 
 ---
 
@@ -66,12 +66,12 @@ create policy "Gestión exclusiva administradores"
 
 1. Registrar `florioautomotores.com.ar` en **NIC Argentina** a nombre de la agencia (CUIT del titular).
 2. Apuntar DNS hacia **Vercel** o **Cloudflare Pages** con SSL automático.
-3. Sumar la web propia a la biografía de `@florioautomotores` (junto a los tres `wa.link`) y vincularla a las fichas de **Google Business Profile** de Francia 2025 y Monseñor Zaspe 3556, Santa Fe.
+3. Sumar la web propia a la biografía de `@florioautomotores` (junto a los tres `wa.link`) y vincularla a las fichas de **Google Business Profile** de Francia 2025 y Monseñor Zazpe 3556, Santa Fe.
 
 ## 4. Pendientes con el cliente antes de producción
 
 - Horarios de atención.
-- Ubicación exacta de Monseñor Zaspe 3556.
+- Ubicación exacta de Monseñor Zazpe 3556.
 - Año de la GWM Haval H6 0 KM.
 - Qué vendedor recibe las consultas generales.
 - Azul exacto del marco del logo.

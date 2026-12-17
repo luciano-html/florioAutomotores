@@ -11,7 +11,7 @@ El comprador ve las unidades, elige una y recién ahí escribe. El mensaje de Wh
 La ficha de cada auto muestra a Agustín, Nicolás y Felipe, cada uno con su WhatsApp, igual que en la bio de Instagram. El mensaje lo saluda por su nombre.
 
 **0 KM y usados, separados**
-Las unidades 0 KM llevan su propio sello y el comprador puede ver solo 0 KM, solo usados o todo junto.
+Las unidades 0 KM llevan su propio rótulo y el comprador puede ver solo 0 KM, solo usados o todo junto.
 
 **El stock completo, siempre a mano**
 En Instagram una publicación vieja queda enterrada. En el catálogo están todas las unidades juntas, con sus fotos y su estado.
@@ -20,7 +20,7 @@ En Instagram una publicación vieja queda enterrada. En el catálogo están toda
 Puede filtrar por 0 KM o usado, tipo de vehículo, marca, año y kilometraje, o buscar por modelo.
 
 **Lo que más querés vender, primero**
-Las unidades destacadas van en la portada, en grande.
+Las unidades destacadas pasan en grande en la portada, una por una.
 
 **La financiación deja de estar escondida**
 La financiación, la toma de tu usado y las consignaciones tienen su propio bloque, con botón directo a WhatsApp.
@@ -34,7 +34,7 @@ Una web propia, con fotos grandes y fichas ordenadas, da más confianza que un p
 Instagram cambia sus reglas y decide quién ve cada publicación. En la web, ustedes deciden qué se muestra y en qué orden.
 
 **Los dos locales de Santa Fe, claros**
-Mapa de Francia 2025 y Monseñor Zaspe 3556, horarios y “Cómo llegar”. Cada unidad indica en qué local está.
+Mapa con Francia 2025 y Monseñor Zazpe 3556, y «Cómo llegar» para cada uno. Cada unidad indica en qué local está.
 
 ## Para el día a día
 
@@ -44,8 +44,8 @@ Va en la bio de Instagram, en historias, en Google, en tarjetas y en las respues
 **Menos fotos reenviadas a mano**
 En lugar de mandar foto por foto a cada interesado, se comparte el catálogo.
 
-**Funciona desde el celular**
-No hay que instalar nada: ni el comprador ni el equipo.
+**Se actualiza desde el celular**
+El panel de gestión permite cargar un auto, marcarlo como reservado o vendido y elegir los destacados en un toque. No hay que instalar nada.
 
 ## Lo que la demo todavía no hace
 
@@ -58,16 +58,16 @@ La demo muestra cómo se vería y cómo se usaría. Para trabajar con ella todos
   Dominio propio, por ejemplo florioautomotores.com.ar
 - Todas las unidades dicen “Consultar”:
   A definir por la empresa: mostrar precios, cuotas o seguir consultando
-- Faltan los horarios y la ubicación exacta de Zaspe 3556:
+- Faltan los horarios de los locales:
   Se cargan apenas los confirmen
 Tampoco es una tienda con pago en línea: la venta se sigue cerrando en persona o por WhatsApp, como corresponde a un auto.
 
 ## Qué necesitamos de ustedes
 
-1. Elegir una de las tres propuestas.
 1. Decidir si quieren publicar precios o cuotas.
-1. Confirmar horarios, la ubicación de Zaspe 3556 y qué vendedor recibe las consultas generales.
+1. Confirmar los horarios de los dos locales y qué vendedor recibe las consultas generales.
+1. Confirmar la ubicación de Monseñor Zazpe 3556 en el mapa.
 1. Definir quién va a cargar los autos y marcar los vendidos.
 1. Confirmar si quieren dominio propio.
 
-> Misma información que `ventajas.html`.
+> Misma información que la página `/ventajas` (`ventajas.html`).

@@ -40,7 +40,8 @@ export function loadConfig(): DealershipConfig {
       window.localStorage.removeItem(CONFIG_KEY);
       return DEFAULT_CONFIG;
     }
-    return { ...DEFAULT_CONFIG, ...parsed, sellers: parsed.sellers?.length ? parsed.sellers : DEFAULT_CONFIG.sellers };
+    // Los locales salen siempre del código: así una corrección de dirección o coordenada llega a todos.
+    return { ...DEFAULT_CONFIG, ...parsed, branches: DEFAULT_CONFIG.branches, sellers: parsed.sellers?.length ? parsed.sellers : DEFAULT_CONFIG.sellers };
   } catch {
     return DEFAULT_CONFIG;
   }

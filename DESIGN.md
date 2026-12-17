@@ -1,33 +1,31 @@
 ---
 name: Florio Automotores
-description: Catálogo web de 0 KM y usados para los dos locales de Florio Automotores en Santa Fe capital. Un solo sitio claro, encabezado por el nombre grande (dirección "playbill" de taste-skill), con los colores del monograma "FA" en roles fijos y un panel de gestión mobile-first.
+description: Catálogo web de 0 KM y usados para los dos locales de Florio Automotores en Santa Fe capital. Dirección "Parabrisas pintado" (impeccable): asfalto y hormigón, el dato del auto impreso sobre la foto como un rótulo, el rojo del monograma para la acción y el verde para WhatsApp.
 colors:
-  paper: "#f3f5f9"
+  asphalt: "#202326"
+  asphalt-2: "#17191b"
+  concrete: "#e9e7e2"
   surface: "#ffffff"
-  ink: "#121826"
-  muted: "#4a5468"
-  line: "#d3d9e4"
-  florio-blue: "#1f3c78"
-  blue-soft: "#e3e9f4"
+  ink: "#202326"
+  muted: "#5d6166"
+  line: "#cfccc5"
+  line-dark: "#3a3e42"
+  on-dark-2: "#b9bcc0"
   florio-red: "#c41a1e"
   florio-red-hover: "#a3151a"
-  florio-green-logo: "#268a3e"
   whatsapp-green: "#1f7a35"
   whatsapp-green-hover: "#186129"
+  rotulo-yellow: "#ffd60a"
   amber-text: "#8a5a00"
 typography:
-  display:
-    fontFamily: "'Anybody', system-ui, sans-serif"
-    fontWeight: 490
-    fontStretch: "75%"
-    letterSpacing: "-0.01em"
   text:
-    fontFamily: "'Public Sans', system-ui, sans-serif"
-  brand:
-    fontFamily: "'Montserrat', system-ui, sans-serif"
-    fontWeight: 800
+    fontFamily: "'Archivo', system-ui, sans-serif"
+    weights: [400, 500, 600, 700, 800]
+  data:
+    fontFamily: "'Archivo Narrow', 'Archivo', system-ui, sans-serif"
+    weights: [600, 700]
 rounded:
-  base: "10px"
+  base: "6px"
   dialog: "14px"
 ---
 
@@ -35,46 +33,39 @@ rounded:
 
 ## Overview
 
-**Dirección: "playbill"** (taste-skill 2.6, `style.mjs place … --media photo`). La portada se arma como un cartel: el nombre de lo que se ofrece en grande ("0 KM y usados en Santa Fe"), la marca en vertical a un costado, y al pie las direcciones, los servicios y la acción. Debajo, el recorrido baja por el lugar: la vereda del local, el auto destacado, el stock, el precio, las formas de pago, los locales y los vendedores.
+**Dirección: "Parabrisas pintado"** (impeccable, elegida entre las versiones de `docs/mockups/`). En las playas de autos el dato se escribe sobre el vidrio: el año y los km van impresos sobre la foto de cada unidad, en Archivo Narrow, derechos y en mayúsculas, como un rótulo y no como marcador a mano. El resto de la página es asfalto y hormigón, y deja que las fotos reales manden.
 
-Todo vive en `src/app/`: `App.tsx` (secciones), `Catalog.tsx` (filtros y tarjetas), `VehicleSheet.tsx` (ficha), `BranchMap.tsx` (Leaflet) y `admin/` (panel y formulario). Los datos y la lógica no cambiaron: `src/data/`, `src/utils/`, `src/app/useCatalog.ts`.
-
-Las grillas de `opening.css` (`.ts-playbill`) y `flow.css` (`.ts-flow > .piece-N`) salen de la skill; `site.css` las ajusta.
+Código en `src/app/`: `HeroCarousel.tsx` (destacados), `Catalog.tsx` (filtros y tarjetas), `VehicleSheet.tsx` (ficha), `BranchMap.tsx` (Leaflet), `App.tsx` (secciones y footer), `admin/` (panel). Tokens y botones en `base.css`; secciones en `site.css`. La página `/ventajas` (`ventajas.html`, `src/ventajas/`) usa el mismo `base.css`.
 
 ## Colores
 
-Fondo `paper` (un azul Florio muy pálido), texto `ink`, superficies blancas para tarjetas de panel, ficha y pie. Los tres colores de la marca tienen un solo rol cada uno:
-
-- **Rojo `#c41a1e`**: acción del sitio ("Ver los 8 autos", "Ver fotos y datos", "Cargar un auto", "Borrar filtros"). Blanco encima: 5,97:1.
-- **Verde `#1f7a35`**: todo lo que abre WhatsApp. Es el verde del logo (`#268a3e`) oscurecido para llegar a AA con texto blanco (5,38:1). En el panel también marca "Disponible".
-- **Azul `#1f3c78`**: estructura: la marca escrita, el filtro elegido, los pines del mapa, el "¿Cuánto sale?", el foco.
-- **Ámbar `#8a5a00`**: solo el texto "Reservado".
+- **Asfalto `#202326`**: hero, ¿Cuánto sale? y footer. **Hormigón `#e9e7e2`**: stock, pasos e Instagram.
+- **Rojo `#c41a1e`**: acción del sitio ("Ver los 8 autos", "Ver el catálogo") y los pines del mapa. Blanco encima: 5,97:1.
+- **Verde `#1f7a35`**: todo lo que abre WhatsApp. Es el verde del logo (`#268a3e`) oscurecido para AA con blanco (5,38:1).
+- **Amarillo `#ffd60a`**: solo el rótulo del 0 KM ("0 KM · Entrega inmediata") y los rótulos de los locales sobre el mapa. Siempre sobre asfalto o foto oscurecida, nunca como texto sobre hormigón.
+- El foco es amarillo sobre fondos oscuros y tinta sobre hormigón.
 
 ### Reglas
-- **Nunca solo color.** Cada estado lleva su palabra ("Reservado", "Vendido"; en el panel, ✓ en el estado elegido). Los vendidos además van en gris.
-- **El verde es WhatsApp.** Un botón verde siempre abre WhatsApp.
-- **Rojo con medida.** Botones y nada más; no cubre fondos.
+- **Nunca solo color.** Cada estado lleva su palabra ("Reservado", "Vendido"; en el panel, ✓ en el estado elegido).
+- **El verde es WhatsApp.**
+- **El rótulo es un dato, no un adorno:** año y km (o 0 KM), nada más.
 
 ## Tipografía
 
-- **Anybody** al 75 % de ancho, peso 490: títulos, nombres de autos, encabezados. Condensada para que los nombres largos ("GWM Haval H6 Pro Supreme HEV") entren en dos líneas.
-- **Public Sans**: texto, datos, controles. Números tabulares en todo el sitio.
-- **Montserrat 800**: solo el nombre "Florio Automotores" junto al emblema.
-- Anybody y Public Sans vienen de la skill (OFL, `src/app/fonts/`, con `OFL.txt`); Montserrat de `@fontsource/montserrat`.
-
-## Escala y ritmo
-
-- Título de portada `clamp(2.6rem, 10.5vw, 13rem)`, en dos líneas en escritorio.
-- La escala cambia a mitad de página: "¿Cuánto sale?" va enorme y sola, después de la grilla densa del stock.
-- Separadores: líneas de 1,5 px en `line`, nunca decorativas: separan filas de una lista.
+- **Archivo** (400–800) para todo: títulos en 800 con tracking −2 %, texto en 400.
+- **Archivo Narrow** (600–700) para los datos impresos: rótulos, año y km del hero, números de pasos, teléfonos y encabezados de tabla.
+- Números tabulares en todo el sitio. Fuentes de `@fontsource`.
 
 ## Componentes
 
-- **Tarjeta del stock**: un botón entero que abre la ficha. Foto 4:5 (4:3 en celular) con miniatura de 540 px, nombre, "año · km · tipo · caja" (en 0 KM, "0 KM" en lugar de año y km) y precio ("Consultar"). El estado aparece solo si no está disponible.
-- **Filtros**: buscador, Estado (Todos · 0 KM · Usados) y Tipo como botones con `aria-pressed`, y selects de marca, año y km. El contador de resultados se anuncia (`aria-live`).
-- **Ficha**: `<dialog>` nativo. Fotos con `scroll-snap` y controles "anterior / 2 de 6 / siguiente", datos en `dl`, descripción, puntos clave y los tres vendedores en verde. El mensaje de WhatsApp saluda al vendedor y lleva marca, modelo, versión, año y km y el local. Al cerrar, el foco vuelve a la tarjeta.
-- **Locales**: lista numerada que coincide con los pines del mapa, "Cómo llegar" a Google Maps y la nota de horarios a confirmar.
-- **Panel `#admin`**: estado en un toque (Disponible / Reservado / Vendido), estrella para destacar, orden de destacados, edición, borrado con confirmación en línea, WhatsApp general y restaurar la demo.
+- **Hero**: foto del destacado a todo ancho con degradé de lectura. Marca y menú arriba a la derecha, título y "Ver los N autos" abajo a la derecha, y abajo a la izquierda la ficha que se desliza (dato, nombre, versión, "Ver ficha", WhatsApp) con los marcadores. Pasa sola cada 5 s; se pausa con el mouse, el foco, el botón de pausa o la ficha abierta. Con movimiento reducido no hay deslizamiento.
+- **Tarjeta del stock**: foto 3:4 (4:3 en celular) con el rótulo arriba a la izquierda, nombre, datos y "Consultar". Abre la ficha.
+- **Filtros**: buscador, Estado y Tipo como botones con `aria-pressed`, selects de marca, año y km, y "Borrar filtros".
+- **¿Cuánto sale?**: la respuesta en grande y las tres formas de pago en filas, cada una con su WhatsApp.
+- **Cómo se consulta un auto**: tres pasos numerados en Archivo Narrow rojo; describen lo que el sitio hace.
+- **Instagram**: seis fotos que llevan a la publicación real de cada auto.
+- **Footer**: mapa Leaflet oscuro (filtro `invert + hue-rotate`) a la izquierda con pines rojos numerados y rótulos amarillos fijos; a la derecha "Dónde estamos", los dos locales con "Cómo llegar", horarios, servicios y los tres vendedores con "Escribir". Franja final con marca, Instagram, WhatsApp general, "Por qué tener catálogo web" y "Panel de gestión".
+- **Locales**: las coordenadas salen siempre del código (`src/data/initialVehicles.ts`), no del navegador. Francia 2025 verificada en OSM; Monseñor Zazpe 3556 interpolada entre los números 3502 y 3598 de OSM.
 
 ## Do's and Don'ts
 
@@ -82,11 +73,11 @@ Fondo `paper` (un azul Florio muy pálido), texto `ink`, superficies blancas par
 - Usar solo fotos reales de `@florioautomotores`.
 - Mantener "Consultar" cuando el post no publica precio.
 - Controles de al menos 44 px.
-- Revisar con `look.mjs` de taste-skill (`--kind place --full`) después de tocar el layout.
+- Escribir la calle como **Zazpe** (OSM y Google Maps); la bio de Instagram dice "M.Zaspe".
 
 ### Don't
 - Generar imágenes, fondos o autos.
 - Inventar datos, condiciones de financiación o promesas.
 - Mostrar año o km en una unidad 0 KM.
+- Usar letra de marcador o rotada para los rótulos.
 - Poner texto blanco sobre el verde del logo `#268a3e`.
-- Sumar etiquetas sobre los títulos, badges decorativos, tríos de tarjetas o brillos.
